@@ -1,0 +1,10 @@
+name = "dinhnguyenbiker"
+compatibility_date = "2026-12-01"
+
+# Site tĩnh (HTML/CSS/JS thuần) phục vụ bằng Workers Static Assets, không cần code Worker.
+[assets]
+directory = "./html"
+
+# Domain xedapdinhnguyen.com hiện CHƯA được đăng ký. Sau khi mua và thêm domain vào tài khoản
+# Cloudflare: Dashboard -> Workers & Pages -> dinhnguyenbiker -> Settings -> Domains & Routes ->
+# Add -> Custom domain -> www.xedapdinhnguyen.com (và xedapdinhnguyen.com). Không cần deploy lại.
