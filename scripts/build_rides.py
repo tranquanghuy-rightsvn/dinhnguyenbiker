@@ -49,7 +49,7 @@ RIDES = [
 
 PAGE_CSS = '''
 /* ===== Ride detail page ===== */
-.ride-hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);display:grid;align-items:end;color:#fff;}
+.ride-hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 88px);min-height:calc(100svh - 88px);display:grid;align-items:end;color:#fff;}
 .ride-hero-bg,.ride-hero-bg img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .ride-hero-bg img{object-fit:cover}
 .ride-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,35,29,.88),rgba(12,35,29,.25) 70%)}
@@ -67,7 +67,7 @@ PAGE_CSS = '''
 .steps li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;color:var(--muted)}
 .steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
 .steps b{color:var(--ink)}
-.book-box{position:sticky;top:100px;background:var(--paper);border:1px solid var(--line);padding:28px}
+.book-box{position:sticky;top:112px;background:var(--paper);border:1px solid var(--line);padding:28px}
 .book-box h3{margin:0 0 6px;font-size:26px}.book-box p{margin:0 0 16px;color:var(--muted);font-size:18px}
 .book-box .btn{display:flex;justify-content:center;margin:0 0 10px}
 .book-box dl{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:18px}
@@ -79,7 +79,7 @@ PAGE_CSS = '''
 .other-card img{width:100%;height:200px;object-fit:cover;display:block}
 .other-card div{padding:20px 22px}.other-card b{font-size:25px;display:block;margin-bottom:4px}.other-card small{color:var(--muted);font-size:18px}
 .other-card .more{display:block;margin-top:12px;font-size:16px;font-weight:800;letter-spacing:.14em;color:#5f8a4e}
-@media(max-width:760px){.ride-hero{min-height:calc(100svh - 68px - 62px)}.ride-main{grid-template-columns:1fr;gap:36px}.ride-copy ul.check{grid-template-columns:1fr}.book-box{position:static}.other-grid{grid-template-columns:1fr}.ride-hero p{font-size:21px}}
+@media(max-width:760px){.ride-hero{min-height:calc(100svh - 76px - 62px)}.ride-main{grid-template-columns:1fr;gap:36px}.ride-copy ul.check{grid-template-columns:1fr}.book-box{position:static}.other-grid{grid-template-columns:1fr}.ride-hero p{font-size:21px}}
 '''
 
 
