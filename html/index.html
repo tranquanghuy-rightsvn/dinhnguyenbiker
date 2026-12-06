@@ -178,19 +178,19 @@
 }
 </script>
 <style>
-:root{--ink:#18332d;--green:#315b49;--lime:#d5e5c8;--cream:#f7f5ee;--muted:#68756d;--white:#fff}
+:root{--ink:#18332d;--green:#315b49;--lime:#d5e5c8;--cream:#efe6d2;--sand:#e4d8bf;--paper:#f6efe0;--line:#dccdae;--muted:#68756d;--white:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
 a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
-header{position:sticky;top:0;background:rgba(247,245,238,.95);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid #e6e4da}
+header{position:sticky;top:0;background:rgba(239,230,210,.95);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid var(--line)}
 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.08em;font-size:17px}.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:600}
 nav{display:flex;gap:25px;font-size:13px;font-weight:700}nav a:hover{color:#78956d}.menu{display:none}
 .hero{min-height:clamp(460px,68vh,600px);display:grid;align-items:center;color:white;background:linear-gradient(90deg,rgba(12,35,29,.83),rgba(12,35,29,.22)),url('https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=2000&q=85') center/cover}
 .hero-content{padding:56px 0;max-width:640px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:700;color:#d5e5c8}.hero h1{font-size:clamp(36px,5.2vw,62px);line-height:1.05;margin:14px 0 16px;letter-spacing:-.01em}.hero p{font-size:17px;margin:0 0 10px;max-width:550px;color:#f1f2eb}.btn{display:inline-block;padding:14px 23px;border-radius:3px;background:var(--lime);color:var(--ink);font-size:13px;font-weight:800;margin:15px 10px 0 0}.btn.outline{background:transparent;color:white;border:1px solid rgba(255,255,255,.75)}
 section{padding:88px 0}.section-head{max-width:650px;margin-bottom:38px}.section-head .eyebrow{color:#78956d}.section-head h2{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:12px 0}.section-head p{color:var(--muted)}.section-head .tagline{margin:14px 0 0;color:#5f8a4e;font-weight:800;font-size:18px;letter-spacing:.02em}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.intro img{width:100%;height:420px;object-fit:cover;border-radius:4px}.intro-copy p{color:var(--muted)}
-.services{background:#eaece3}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--white);padding:28px;min-height:230px;border:1px solid #e7e9e0}.number{font-size:12px;color:#78956d;font-weight:800;letter-spacing:.15em}.card h3{font-size:21px;margin:20px 0 10px}.card p{font-size:14px;color:var(--muted);margin:0}
+.services{background:var(--sand)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--paper);padding:28px;min-height:230px;border:1px solid var(--line)}.number{font-size:12px;color:#78956d;font-weight:800;letter-spacing:.15em}.card h3{font-size:21px;margin:20px 0 10px}.card p{font-size:14px;color:var(--muted);margin:0}
 .partner{background:var(--green);color:white}.partner .section-head p{color:#d9e1d9}.partner-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}.partner ul{padding-left:20px;color:#e4ebe4}.partner li{margin:10px 0}
-.contact{background:#eaece3}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact-box{background:white;padding:30px}.contact-box p{margin:8px 0;color:var(--muted)}.contact-box strong{color:var(--ink)}
+.contact{background:var(--sand)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact-box{background:var(--paper);padding:30px}.contact-box p{margin:8px 0;color:var(--muted)}.contact-box strong{color:var(--ink)}
 footer{background:#142c26;color:#e8eee7;padding:35px 0}
 @media(max-width:760px){nav{display:none}.menu{display:block}.hero{min-height:0;background-position:62% center}.hero-content{padding:56px 0 52px}.hero h1{font-size:38px}.hero p{font-size:15.5px}.hero .btn{margin-right:6px}.intro,.partner-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}section{padding:65px 0}}
 
@@ -216,7 +216,7 @@ footer{background:#142c26;color:#e8eee7;padding:35px 0}
 .splash.done{opacity:0;pointer-events:none}
 .splash-stage{position:relative;width:min(380px,62vw)}
 .splash .bike{width:100%;will-change:transform;transform:translateX(calc(-50vw - 110%))}.splash .wheel{will-change:transform}.splash .wheel.blur{opacity:0}
-.splash-road{position:absolute;left:50%;bottom:-2px;width:200vw;height:3px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#c9d3c0 0 28px,transparent 28px 46px);transition:opacity .4s ease}
+.splash-road{position:absolute;left:50%;bottom:-2px;width:200vw;height:3px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#c9b48b 0 28px,transparent 28px 46px);transition:opacity .4s ease}
 .splash-title{color:#3b7d23;position:absolute;left:50%;top:calc(100% + 26px);transform:translate(-50%,10px);white-space:nowrap;text-align:center;font-weight:800;letter-spacing:.08em;font-size:clamp(18px,3.2vw,26px);opacity:0;transition:opacity .45s ease,transform .45s ease}
 .splash-title small{display:block;font-size:.42em;letter-spacing:.3em;color:var(--muted);font-weight:600;margin-top:4px}
 .splash.stop .splash-title{opacity:1;transform:translate(-50%,0)}
@@ -225,9 +225,9 @@ footer{background:#142c26;color:#e8eee7;padding:35px 0}
 
 /* ===== Contact (completed) ===== */
 .contact-list{display:grid;gap:2px;margin:0 0 22px}
-.contact-item{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #eef0e8}
+.contact-item{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
 .contact-item:last-child{border-bottom:0}
-.contact-item .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#eef3e9;color:var(--green)}
+.contact-item .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--green)}
 .contact-item .ic svg{width:18px;height:18px}
 .contact-item span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .contact-item a,.contact-item b{font-size:16px;font-weight:700;color:var(--ink)}
@@ -237,7 +237,7 @@ footer{background:#142c26;color:#e8eee7;padding:35px 0}
 .btn.zalo{background:#0068ff;color:#fff}.btn.wa{background:#25d366;color:#fff}
 .btn svg{width:16px;height:16px}
 
-.contact-copy .hours{margin-top:26px;background:#fff;padding:22px 24px;border-left:3px solid #78956d}
+.contact-copy .hours{margin-top:26px;background:var(--paper);padding:22px 24px;border-left:3px solid #78956d}
 .contact-copy .hours h3{margin:0 0 8px;font-size:15px;letter-spacing:.06em}
 .contact-copy .hours p{margin:4px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:20px}
 .contact-copy .hours b{color:var(--ink)}
@@ -274,7 +274,7 @@ footer{padding:64px 0 0}
   .foot-bottom{flex-direction:column;gap:6px}
   
   body{padding-bottom:62px}
-  .chat-float{left:0;right:0;bottom:0;flex-direction:row;gap:0;padding-bottom:env(safe-area-inset-bottom);background:#fff;box-shadow:0 -4px 18px rgba(20,44,38,.12)}
+  .chat-float{left:0;right:0;bottom:0;flex-direction:row;gap:0;padding-bottom:env(safe-area-inset-bottom);background:var(--cream);box-shadow:0 -4px 18px rgba(20,44,38,.12)}
   .chat-float a{flex:1;width:auto;height:58px;border-radius:0;box-shadow:none;display:flex;justify-content:center;align-items:center;gap:9px}
   .chat-float a:hover{transform:none}
   .chat-float a::before,.chat-float .tip{display:none}
@@ -289,16 +289,16 @@ footer{padding:64px 0 0}
 
 #about h2{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:12px 0 18px;color:var(--ink)}
 #about h2 span{color:#5f8a4e}@media(min-width:761px){#about h2 span{white-space:nowrap}}#about p{color:var(--muted)}
-#about .intro img{box-shadow:18px 18px 0 #dfe8d6}
-#about .intro img.about-bike{object-fit:contain;background:#f7f7f7}
+#about .intro img{box-shadow:18px 18px 0 #d6c6a3}
+#about .intro img.about-team{object-position:center 65%}
 /* mobile header */
-@media(max-width:760px){.menu{white-space:nowrap;font-size:12px;font-weight:800;padding:8px 12px;border:1px solid var(--ink);border-radius:3px}.brand{font-size:14px;gap:9px}.brand .bike{width:46px}.nav{height:68px;gap:12px}#about .intro img{box-shadow:10px 10px 0 #dfe8d6;height:300px}}
-.map-band{padding:0;line-height:0;background:#eaece3}.map-full{display:block;width:100%;height:clamp(320px,42vw,460px);border:0;filter:saturate(.9)}
+@media(max-width:760px){.menu{white-space:nowrap;font-size:12px;font-weight:800;padding:8px 12px;border:1px solid var(--ink);border-radius:3px}.brand{font-size:14px;gap:9px}.brand .bike{width:46px}.nav{height:68px;gap:12px}#about .intro img{box-shadow:10px 10px 0 #d6c6a3;height:300px}}
+.map-band{padding:0;line-height:0;background:var(--sand)}.map-full{display:block;width:100%;height:clamp(320px,42vw,460px);border:0;filter:saturate(.9)}
 
 /* ===== Photo gallery ===== */
-.photos{background:#eaece3}
+.photos{background:var(--sand)}
 .photo-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:14px}
-.photo{display:block;overflow:hidden;border-radius:3px;background:#dfe3d8;cursor:zoom-in}
+.photo{display:block;overflow:hidden;border-radius:3px;background:var(--sand);cursor:zoom-in}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .photo:hover img{transform:scale(1.04)}
 .photo.wide{grid-column:span 2}.photo.tall{grid-row:span 2}
@@ -317,7 +317,7 @@ footer{padding:64px 0 0}
 .rides{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:stretch}
 .rides-img{width:100%;height:100%;min-height:474px;object-fit:cover;object-position:center 45%;border-radius:3px;display:block}
 .ride-menu{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(4,1fr);gap:10px}
-.ride-link{height:100%;display:flex;align-items:center;gap:18px;padding:18px 22px;background:#fff;border:1px solid #e7e9e0;border-radius:3px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.ride-link{height:100%;display:flex;align-items:center;gap:18px;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:3px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .ride-link:hover,.ride-link:focus-visible{background:var(--green);border-color:var(--green);color:#fff;transform:translateX(4px)}
 .ride-no{font-size:12px;font-weight:800;letter-spacing:.15em;color:#78956d}
 .ride-txt{flex:1;display:flex;flex-direction:column;gap:3px}.ride-txt b{font-size:19px;line-height:1.25}.ride-txt small{font-size:13.5px;color:var(--muted);line-height:1.4}
@@ -390,17 +390,16 @@ footer{padding:64px 0 0}
 <main>
 <section class="hero" id="home"><div class="wrap hero-content">
   <div class="eyebrow">Your local bicycle service partner</div>
-  <h1>Everything<br>Cycling,<br>All in One Place.</h1>
-  <p>Reliable bicycle rental, repair and maintenance in Hoi An, Vietnam. Friendly local service for visitors, residents and business partners.</p>
-  <a class="btn" href="#services">EXPLORE OUR SERVICES</a><a class="btn outline" href="#contact">GET IN TOUCH</a>
+  <h1>Everything Cycling.<br>Made Easy in Hoi An.</h1>
+  <p>Quality bicycles, friendly local service and reliable support for visitors and business partners.</p>
 </div></section>
 <section id="about"><div class="wrap intro">
   <div><div class="eyebrow">Who we are</div><h2>Local knowledge.<br><span>Dependable bicycle care.</span></h2>
     <p>XE ĐẠP ĐINH NGUYỄN is a Hoi An-based bicycle service business focused on making cycling easy and enjoyable. We provide practical bicycle solutions, from everyday rentals to professional repair and maintenance.</p>
     <p>Whether you need a bicycle for exploring the town or a trusted local team to look after your fleet, we are here to help with friendly service and local expertise.</p>
-    <a class="btn" href="#contact">TALK TO OUR TEAM</a>
+    <a class="btn" href="#contact">TALK TO US</a>
   </div>
-  <img class="about-bike" src="images/about-ebike.webp" alt="Electric city bicycle from Dinh Nguyen Biker" width="550" height="550">
+  <img class="about-team" src="images/gallery-owners.webp" alt="The Dinh Nguyen Biker team" width="1000" height="1331">
 </div></section>
 <section class="services" id="services"><div class="wrap">
   <div class="section-head"><div class="eyebrow">What we do</div><h2>Bicycle services<br>for every journey.</h2><p>Flexible, reliable support for individual riders, hotels, tour operators and cycling groups.</p></div>
@@ -429,7 +428,7 @@ footer{padding:64px 0 0}
     <a class="photo tall" href="images/gallery-rice-field-group.webp"><img src="images/gallery-rice-field-group.webp" alt="Cycling group stopping beside the rice fields" width="800" height="1067" loading="lazy"></a>
     <a class="photo" href="images/gallery-forest-road.webp"><img src="images/gallery-forest-road.webp" alt="Riders resting with e-bikes on a shaded country road" width="800" height="1000" loading="lazy"></a>
     <a class="photo" href="images/gallery-fleet.webp"><img src="images/gallery-fleet.webp" alt="Trek bicycles lined up and ready to ride" width="800" height="1000" loading="lazy"></a>
-    <a class="photo wide product" href="images/about-ebike.webp"><img src="images/about-ebike.webp" alt="Electric city bicycle available for rent" width="550" height="550" loading="lazy"></a>
+    <a class="photo wide" href="images/gallery-ebike-couple.webp"><img src="images/gallery-ebike-couple.webp" alt="Couple on e-bikes by the green rice paddies" width="1200" height="952" loading="lazy"></a>
   </div>
 </div></section>
 <div class="lightbox" id="lightbox" hidden><button class="lb-close" aria-label="Close">&times;</button><button class="lb-prev" aria-label="Previous">&#8249;</button><img alt=""><button class="lb-next" aria-label="Next">&#8250;</button></div>
@@ -466,7 +465,7 @@ footer{padding:64px 0 0}
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand"><div class="bike" aria-hidden="true"><img class="wheel rear" src="images/wheel-ebike.webp" alt=""><img class="wheel front" src="images/wheel-ebike.webp" alt=""><img class="rider" src="images/rider-ebike.webp" alt=""></div><div><strong>XE ĐẠP ĐINH NGUYỄN</strong><br><small style="color:#b7c6ba;letter-spacing:.2em;font-size:10px">DINH NGUYEN BIKER</small></div></div>
-      <p>Everything Cycling, All in One Place. Bicycle rental, repair and maintenance for visitors, residents and business partners in Hoi An.</p>
+      <p>Everything Cycling. Made Easy in Hoi An. Bicycle rental, repair and maintenance for visitors, residents and business partners in Hoi An.</p>
     </div>
     <div><h4>EXPLORE</h4><ul>
       <li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#rides">Rides</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#partners">For partners</a></li><li><a href="#contact">Contact</a></li></ul></div>

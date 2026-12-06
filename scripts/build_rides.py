@@ -23,7 +23,7 @@ RIDES = [
          ideal='Families with children, multi-generation trips and first-time riders.', tourist='Families'),
     dict(slug='private-group-ride', title='Private Group Ride',
          sub='Your own guide and route for friends, teams and clubs.',
-         img='gallery-rice-field-group.webp', w=800, h=1067, alt='Cycling group stopping beside the rice fields', pos='center 62%',
+         img='gallery-rice-field-group.webp', w=800, h=1067, alt='Cycling group stopping beside the rice fields', pos='center 48%',
          paras=['Cycle together with your friends, colleagues or club on a ride that is reserved only for your group. We plan the route, pace and stops around what your group wants to see — rice paddies, riverside paths, craft villages or the coast.',
                 'We supply matched, well-maintained bikes for everyone and a local guide to lead the way, so you can focus on enjoying the ride together.'],
          inc=['Private guide and route reserved for your group', 'Quality bikes and helmets for every rider',
@@ -52,30 +52,27 @@ PAGE_CSS = '''
 .ride-hero{position:relative;min-height:clamp(380px,56vh,520px);display:grid;align-items:end;color:#fff;background-size:cover;background-repeat:no-repeat}
 .ride-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,35,29,.88),rgba(12,35,29,.25) 70%)}
 .ride-hero .wrap{position:relative;padding:60px 0 54px}
-.crumbs{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#d5e5c8;margin-bottom:16px}
-.crumbs a:hover{color:#fff}.crumbs span{margin:0 8px;opacity:.6}
 .ride-hero h1{font-size:clamp(36px,5.4vw,62px);line-height:1.05;margin:10px 0 12px}
 .ride-hero p{font-size:18px;max-width:600px;margin:0 0 6px;color:#f1f2eb}
-.ride-hero .btn.zalo,.ride-hero .btn.wa{margin-top:18px}
 .ride-main{display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:start}
 .ride-copy>p{color:var(--muted);font-size:17px;margin:0 0 16px}
 .ride-copy h2{font-size:clamp(24px,3vw,30px);margin:36px 0 14px}
 .ride-copy ul.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ride-copy ul.check li{background:#fff;border:1px solid #e7e9e0;padding:14px 16px 14px 44px;position:relative;font-size:15px}
+.ride-copy ul.check li{background:var(--paper);border:1px solid var(--line);padding:14px 16px 14px 44px;position:relative;font-size:15px}
 .ride-copy ul.check li::before{content:"";position:absolute;left:16px;top:18px;width:14px;height:8px;border-left:2.5px solid #5f8a4e;border-bottom:2.5px solid #5f8a4e;transform:rotate(-45deg)}
-.ride-copy .ideal{margin-top:28px;background:#eaece3;border-left:3px solid #78956d;padding:18px 22px;color:var(--ink)}
+.ride-copy .ideal{margin-top:28px;background:var(--sand);border-left:3px solid #78956d;padding:18px 22px;color:var(--ink)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .steps li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;color:var(--muted)}
 .steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
 .steps b{color:var(--ink)}
-.book-box{position:sticky;top:100px;background:#fff;border:1px solid #e7e9e0;padding:28px}
+.book-box{position:sticky;top:100px;background:var(--paper);border:1px solid var(--line);padding:28px}
 .book-box h3{margin:0 0 6px;font-size:20px}.book-box p{margin:0 0 16px;color:var(--muted);font-size:14px}
 .book-box .btn{display:flex;justify-content:center;margin:0 0 10px}
-.book-box dl{margin:18px 0 0;padding-top:16px;border-top:1px solid #eef0e8;font-size:14px}
+.book-box dl{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
 .book-box dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:10px}
 .book-box dd{margin:2px 0 0;font-weight:700}.book-box dd a:hover{color:#78956d}
-.other{background:#eaece3}.other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.other-card{background:#fff;border:1px solid #e7e9e0;display:block;transition:transform .2s ease,box-shadow .2s ease}
+.other{background:var(--sand)}.other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.other-card{background:var(--paper);border:1px solid var(--line);display:block;transition:transform .2s ease,box-shadow .2s ease}
 .other-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,44,38,.12)}
 .other-card img{width:100%;height:200px;object-fit:cover;display:block}
 .other-card div{padding:20px 22px}.other-card b{font-size:19px;display:block;margin-bottom:4px}.other-card small{color:var(--muted);font-size:14px}
@@ -165,11 +162,9 @@ def main():
 {header}
 <main>
 <section class="ride-hero"><div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#rides">Rides</a><span>/</span>{r["title"]}</nav>
   <div class="eyebrow">Made for life on two wheels</div>
   <h1>{r["title"]}</h1>
   <p>{r["sub"]}</p>
-  <a class="btn zalo" href="{ZALO}" target="_blank" rel="noopener">BOOK ON ZALO</a><a class="btn wa" href="{WA}" target="_blank" rel="noopener">BOOK ON WHATSAPP</a>
 </div></section>
 <section><div class="wrap ride-main">
   <article class="ride-copy">
