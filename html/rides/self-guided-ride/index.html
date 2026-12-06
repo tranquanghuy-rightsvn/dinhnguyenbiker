@@ -206,12 +206,13 @@ footer{padding:64px 0 0}
 
 /* ===== Photo gallery ===== */
 .photos{background:var(--sand)}
-.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:14px}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;grid-auto-flow:dense;gap:14px}
 .photo{display:block;overflow:hidden;border-radius:3px;background:var(--sand);cursor:zoom-in}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .photo:hover img{transform:scale(1.04)}
 .photo.wide{grid-column:span 2}.photo.tall{grid-row:span 2}
-.photo img[src*="forest-road"]{object-position:center 75%}.photo img[src*="fleet"]{object-position:center 60%}.photo img[src*="owners"]{object-position:center 70%}
+.photo.big{grid-column:span 2;grid-row:span 2}
+.photo img[src*="fleet"]{object-position:center 60%}.photo img[src*="rice-field"]{object-position:center 65%}.photo img[src*="forest-wide"]{object-position:center 62%}.photo img[src*="ebike-couple"]{object-position:center 55%}.photo img[src*="family-wide"]{object-position:45% center}
 .photo.product{background:#f7f7f7}.photo.product img{object-fit:contain;padding:0}
 .lightbox{position:fixed;inset:0;z-index:120;background:rgba(12,24,20,.92);display:grid;place-items:center;padding:4vh 4vw}
 .lightbox[hidden]{display:none}
@@ -258,18 +259,23 @@ footer{padding:64px 0 0}
 /* ===== Ride-by band: small logo rider pedals across a dashed line (between Rides and Gallery) =====
    Pure transform animations (GPU); wheel spin speed is set from the travel speed by the script below
    so the wheels roll instead of skidding. */
-.ride-by{position:relative;height:110px;padding:0;overflow:hidden}
+.ride-by{position:relative;height:130px;padding:0;overflow:hidden}
 .ride-by-line{position:absolute;left:0;right:0;bottom:38px;height:2px;background:repeating-linear-gradient(90deg,#b9a77f 0 14px,transparent 14px 26px)}
-.ride-by-bike{position:absolute;left:0;bottom:39px;width:58px;transform:translate3d(-80px,0,0);animation:ride-across var(--ride-t,18s) linear infinite;will-change:transform;backface-visibility:hidden}
+.ride-by-bike{position:absolute;left:0;bottom:39px;width:75px;transform:translate3d(-80px,0,0);animation:ride-across var(--ride-t,18s) linear infinite;will-change:transform;backface-visibility:hidden}
 .ride-by-bike .bike{width:100%}
 .ride-by-bike .wheel{animation:wheel-spin var(--wheel-t,.8s) linear infinite;will-change:transform;backface-visibility:hidden}
 .ride-by.paused .ride-by-bike,.ride-by.paused .wheel{animation-play-state:paused}
 @keyframes ride-across{from{transform:translate3d(-80px,0,0)}to{transform:translate3d(calc(100vw + 20px),0,0)}}
-@media(max-width:760px){.ride-by{height:90px}.ride-by-line{bottom:30px}.ride-by-bike{bottom:31px;width:46px}}
+@media(max-width:760px){.ride-by{height:105px}.ride-by-line{bottom:30px}.ride-by-bike{bottom:31px;width:60px}}
 @media(prefers-reduced-motion:reduce){.ride-by-bike,.ride-by-bike .wheel{animation:none}.ride-by-bike{left:50%;transform:translateX(-50%)}}
 
 /* mobile: larger base text so visitors do not need to zoom */
 @media(max-width:760px){body{font-size:18px}}
+
+/* mobile: keep contact columns inside the screen (long email / hours rows used to push it wider) */
+.contact-grid>*{min-width:0}
+.contact-item a,.contact-item b{overflow-wrap:anywhere}
+@media(max-width:760px){.contact-box{padding:22px 18px}.contact-copy .hours{padding:18px}.contact-copy .hours p{flex-wrap:wrap;gap:2px 12px}}
 
 /* ===== Ride detail page ===== */
 .ride-hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);display:grid;align-items:end;color:#fff;}
@@ -309,7 +315,6 @@ footer{padding:64px 0 0}
 <header><div class="wrap nav">
   <a class="brand" href="/" aria-label="XE ĐẠP ĐINH NGUYỄN – Home"><div class="bike" aria-hidden="true"><img class="wheel rear" src="/images/wheel-ebike.webp" alt=""><img class="wheel front" src="/images/wheel-ebike.webp" alt=""><img class="rider" src="/images/rider-ebike.webp" alt=""></div><span class="brand-text">XE ĐẠP ĐINH NGUYỄN<small>DINH NGUYEN BIKER</small></span></a>
   <nav><a href="/#about">ABOUT</a><a href="/#services">SERVICES</a><a href="/#rides">RIDES</a><a href="/#gallery">GALLERY</a><a href="/#partners">FOR PARTNERS</a><a href="/#contact">CONTACT</a></nav>
-  <a class="menu" href="/#contact">CONTACT ↓</a>
 </div></header>
 <main>
 <section class="ride-hero"><picture class="ride-hero-bg"><source media="(max-width: 760px)" srcset="/images/hero/gallery-ebike-couple-m.webp"><img src="/images/hero/gallery-ebike-couple-1920.webp" srcset="/images/hero/gallery-ebike-couple-1920.webp 1920w, /images/hero/gallery-ebike-couple.webp 2560w" sizes="100vw" alt="Couple on e-bikes by the green rice paddies" width="1920" height="1080" fetchpriority="high" style="object-position:center 55%"></picture><div class="wrap">
