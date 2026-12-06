@@ -347,18 +347,6 @@ footer{padding:64px 0 0}
 .ink-art.is-in>img{transition:opacity 1s ease .6s,transform 1.4s cubic-bezier(.22,.61,.36,1) .6s}
 @media(max-width:760px){#about .ink-art{width:min(88%,420px);margin:10px auto 0}}
 
-/* ===== Ride-by band: small logo rider pedals across a dashed line (between Rides and Gallery) =====
-   Pure transform animations (GPU); wheel spin speed is set from the travel speed by the script below
-   so the wheels roll instead of skidding. */
-.ride-by{position:relative;height:130px;padding:0;overflow:hidden}
-.ride-by-line{position:absolute;left:0;right:0;bottom:38px;height:2px;background:repeating-linear-gradient(90deg,#b9a77f 0 14px,transparent 14px 26px)}
-.ride-by-bike{position:absolute;left:0;bottom:39px;width:75px;transform:translate3d(-80px,0,0);animation:ride-across var(--ride-t,18s) linear infinite;will-change:transform;backface-visibility:hidden}
-.ride-by-bike .bike{width:100%}
-.ride-by-bike .wheel{animation:wheel-spin var(--wheel-t,.8s) linear infinite;will-change:transform;backface-visibility:hidden}
-.ride-by.paused .ride-by-bike,.ride-by.paused .wheel{animation-play-state:paused}
-@keyframes ride-across{from{transform:translate3d(-80px,0,0)}to{transform:translate3d(calc(100vw + 20px),0,0)}}
-@media(max-width:760px){.ride-by{height:105px}.ride-by-line{bottom:30px}.ride-by-bike{bottom:31px;width:60px}}
-@media(prefers-reduced-motion:reduce){.ride-by-bike,.ride-by-bike .wheel{animation:none}.ride-by-bike{left:50%;transform:translateX(-50%)}}
 
 /* mobile: larger base text so visitors do not need to zoom */
 @media(max-width:760px){body{font-size:18px}}
@@ -461,9 +449,6 @@ footer{padding:64px 0 0}
     </ul>
   </div>
 </div></section>
-<section class="ride-by" aria-hidden="true"><div class="ride-by-line"></div>
-  <div class="ride-by-bike"><div class="bike"><img class="wheel rear" src="images/wheel-ebike.webp" alt=""><img class="wheel front" src="images/wheel-ebike.webp" alt=""><img class="rider" src="images/rider-ebike.webp" alt=""></div></div>
-</section>
 <section class="photos" id="gallery"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Gallery</div><h2>Moments on the road.</h2><p>Real rides with our guests through the rice fields, shaded country roads and quiet villages around Hoi An.</p></div>
   <div class="photo-grid">
@@ -550,16 +535,5 @@ document.querySelectorAll('.ink-art').forEach(function(art){
   function on(){if(!ticking){ticking=true;requestAnimationFrame(check)}}
   addEventListener('scroll',on,{passive:true});addEventListener('resize',on);addEventListener('load',check);check();
 });
-</script>
-<script>
-// Ride-by band: constant speed on every screen width, wheels rotate exactly as far as the bike travels,
-// and the loop pauses while off screen
-(function(){var b=document.querySelector('.ride-by');if(!b)return;
-  var bike=b.querySelector('.ride-by-bike');
-  function size(){var w=bike.offsetWidth,dist=window.innerWidth+100,speed=w*1.6;// px per second
-    var t=dist/speed,wheel=Math.PI*w*0.3934;// wheel circumference
-    b.style.setProperty('--ride-t',t.toFixed(2)+'s');b.style.setProperty('--wheel-t',(wheel/speed).toFixed(3)+'s')}
-  size();var r;addEventListener('resize',function(){clearTimeout(r);r=setTimeout(size,150)});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){b.classList.toggle('paused',!e[0].isIntersecting)}).observe(b);})();
 </script>
 </body></html>
