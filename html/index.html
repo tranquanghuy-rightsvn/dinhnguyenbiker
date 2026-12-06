@@ -297,12 +297,13 @@ footer{padding:64px 0 0}
 
 /* ===== Photo gallery ===== */
 .photos{background:var(--sand)}
-.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:14px}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;grid-auto-flow:dense;gap:14px}
 .photo{display:block;overflow:hidden;border-radius:3px;background:var(--sand);cursor:zoom-in}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .photo:hover img{transform:scale(1.04)}
 .photo.wide{grid-column:span 2}.photo.tall{grid-row:span 2}
-.photo img[src*="forest-road"]{object-position:center 75%}.photo img[src*="fleet"]{object-position:center 60%}.photo img[src*="owners"]{object-position:center 70%}
+.photo.big{grid-column:span 2;grid-row:span 2}
+.photo img[src*="fleet"]{object-position:center 60%}.photo img[src*="rice-field"]{object-position:center 65%}.photo img[src*="forest-wide"]{object-position:center 62%}.photo img[src*="ebike-couple"]{object-position:center 55%}.photo img[src*="family-wide"]{object-position:45% center}
 .photo.product{background:#f7f7f7}.photo.product img{object-fit:contain;padding:0}
 .lightbox{position:fixed;inset:0;z-index:120;background:rgba(12,24,20,.92);display:grid;place-items:center;padding:4vh 4vw}
 .lightbox[hidden]{display:none}
@@ -462,9 +463,10 @@ footer{padding:64px 0 0}
 <section class="photos" id="gallery"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Gallery</div><h2>Moments on the road.</h2><p>Real rides with our guests through the rice fields, shaded country roads and quiet villages around Hoi An.</p></div>
   <div class="photo-grid">
+    <a class="photo big" href="images/gallery-family-wide.webp"><img src="images/gallery-family-wide.webp" alt="Family cycling group with their bicycles" width="1400" height="788" loading="lazy"></a>
     <a class="photo tall" href="images/gallery-rice-field-group.webp"><img src="images/gallery-rice-field-group.webp" alt="Cycling group stopping beside the rice fields" width="800" height="1067" loading="lazy"></a>
-    <a class="photo wide" href="images/gallery-forest-road.webp"><img src="images/gallery-forest-road.webp" alt="Riders resting with e-bikes on a shaded country road" width="800" height="1000" loading="lazy"></a>
     <a class="photo tall" href="images/gallery-fleet.webp"><img src="images/gallery-fleet.webp" alt="Trek bicycles lined up and ready to ride" width="800" height="1000" loading="lazy"></a>
+    <a class="photo wide" href="images/gallery-forest-wide.webp"><img src="images/gallery-forest-wide.webp" alt="Riders resting with e-bikes on a shaded country road" width="1400" height="788" loading="lazy"></a>
     <a class="photo wide" href="images/gallery-ebike-couple.webp"><img src="images/gallery-ebike-couple.webp" alt="Couple on e-bikes by the green rice paddies" width="1200" height="952" loading="lazy"></a>
   </div>
 </div></section>
