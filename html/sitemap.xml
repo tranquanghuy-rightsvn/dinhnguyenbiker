@@ -14,4 +14,32 @@
     <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-fleet.webp</image:loc></image:image>
     <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-forest-road.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/rides/private-family-ride/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-family-group.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/rides/private-group-ride/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-rice-field-group.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/rides/solo-ride/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-palm-road.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/rides/self-guided-ride/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-ebike-couple.webp</image:loc></image:image>
+  </url>
 </urlset>

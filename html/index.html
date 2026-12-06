@@ -186,14 +186,13 @@ header{position:sticky;top:0;background:rgba(247,245,238,.95);backdrop-filter:bl
 nav{display:flex;gap:25px;font-size:13px;font-weight:700}nav a:hover{color:#78956d}.menu{display:none}
 .hero{min-height:clamp(460px,68vh,600px);display:grid;align-items:center;color:white;background:linear-gradient(90deg,rgba(12,35,29,.83),rgba(12,35,29,.22)),url('https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=2000&q=85') center/cover}
 .hero-content{padding:56px 0;max-width:640px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:700;color:#d5e5c8}.hero h1{font-size:clamp(36px,5.2vw,62px);line-height:1.05;margin:14px 0 16px;letter-spacing:-.01em}.hero p{font-size:17px;margin:0 0 10px;max-width:550px;color:#f1f2eb}.btn{display:inline-block;padding:14px 23px;border-radius:3px;background:var(--lime);color:var(--ink);font-size:13px;font-weight:800;margin:15px 10px 0 0}.btn.outline{background:transparent;color:white;border:1px solid rgba(255,255,255,.75)}
-section{padding:88px 0}.section-head{max-width:650px;margin-bottom:38px}.section-head .eyebrow{color:#78956d}.section-head h2{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:12px 0}.section-head p{color:var(--muted)}
+section{padding:88px 0}.section-head{max-width:650px;margin-bottom:38px}.section-head .eyebrow{color:#78956d}.section-head h2{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:12px 0}.section-head p{color:var(--muted)}.section-head .tagline{margin:14px 0 0;color:#5f8a4e;font-weight:800;font-size:18px;letter-spacing:.02em}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.intro img{width:100%;height:420px;object-fit:cover;border-radius:4px}.intro-copy p{color:var(--muted)}
 .services{background:#eaece3}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--white);padding:28px;min-height:230px;border:1px solid #e7e9e0}.number{font-size:12px;color:#78956d;font-weight:800;letter-spacing:.15em}.card h3{font-size:21px;margin:20px 0 10px}.card p{font-size:14px;color:var(--muted);margin:0}
 .partner{background:var(--green);color:white}.partner .section-head p{color:#d9e1d9}.partner-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}.partner ul{padding-left:20px;color:#e4ebe4}.partner li{margin:10px 0}
-.gallery{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:repeat(2,230px);gap:14px}.gallery img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}.gallery img:first-child{grid-row:1/3}.gallery img:first-child{object-position:center 45%}.gallery img:nth-child(2){object-position:center 62%}.gallery img:nth-child(3){object-position:center 45%}
 .contact{background:#eaece3}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact-box{background:white;padding:30px}.contact-box p{margin:8px 0;color:var(--muted)}.contact-box strong{color:var(--ink)}
 footer{background:#142c26;color:#e8eee7;padding:35px 0}
-@media(max-width:760px){nav{display:none}.menu{display:block}.hero{min-height:0;background-position:62% center}.hero-content{padding:56px 0 52px}.hero h1{font-size:38px}.hero p{font-size:15.5px}.hero .btn{margin-right:6px}.intro,.partner-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px;gap:10px}.gallery img:first-child{grid-column:1/-1;grid-row:auto}section{padding:65px 0}}
+@media(max-width:760px){nav{display:none}.menu{display:block}.hero{min-height:0;background-position:62% center}.hero-content{padding:56px 0 52px}.hero h1{font-size:38px}.hero p{font-size:15.5px}.hero .btn{margin-right:6px}.intro,.partner-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}section{padding:65px 0}}
 
 /* ===== Logo: rider + spinning wheels ===== */
 .bike{position:relative;aspect-ratio:915/873;flex:none}
@@ -313,6 +312,20 @@ footer{padding:64px 0 0}
 .lb-close{top:10px;right:14px}.lb-prev{left:8px;top:50%;transform:translateY(-50%)}.lb-next{right:8px;top:50%;transform:translateY(-50%)}
 @media(max-width:760px){.photo-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.photo img{transition:none}}
+
+/* ===== Ride types menu (links to /rides/<slug>/) ===== */
+.rides{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:stretch}
+.rides-img{width:100%;height:100%;min-height:474px;object-fit:cover;object-position:center 45%;border-radius:3px;display:block}
+.ride-menu{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(4,1fr);gap:10px}
+.ride-link{height:100%;display:flex;align-items:center;gap:18px;padding:18px 22px;background:#fff;border:1px solid #e7e9e0;border-radius:3px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.ride-link:hover,.ride-link:focus-visible{background:var(--green);border-color:var(--green);color:#fff;transform:translateX(4px)}
+.ride-no{font-size:12px;font-weight:800;letter-spacing:.15em;color:#78956d}
+.ride-txt{flex:1;display:flex;flex-direction:column;gap:3px}.ride-txt b{font-size:19px;line-height:1.25}.ride-txt small{font-size:13.5px;color:var(--muted);line-height:1.4}
+.ride-arrow{font-size:22px;color:#78956d;transition:transform .2s ease}
+.ride-link:hover .ride-no,.ride-link:hover .ride-txt small,.ride-link:hover .ride-arrow,.ride-link:focus-visible .ride-txt small{color:#d5e5c8}
+.ride-link:hover .ride-arrow{transform:translateX(4px)}
+@media(max-width:760px){.rides{grid-template-columns:1fr;gap:12px}.rides-img{min-height:0;height:240px}.ride-menu{grid-template-rows:none}.ride-link{padding:16px 18px}.ride-txt b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.ride-link,.ride-arrow{transition:none}}
 </style>
 </head>
 <body>
@@ -371,7 +384,7 @@ footer{padding:64px 0 0}
 </script>
 <header><div class="wrap nav">
   <a class="brand" href="#home" aria-label="XE ĐẠP ĐINH NGUYỄN – Home"><div class="bike" aria-hidden="true"><img class="wheel rear" src="images/wheel-ebike.webp" alt=""><img class="wheel front" src="images/wheel-ebike.webp" alt=""><img class="rider" src="images/rider-ebike.webp" alt=""></div><span class="brand-text">XE ĐẠP ĐINH NGUYỄN<small>DINH NGUYEN BIKER</small></span></a>
-  <nav><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#gallery">GALLERY</a><a href="#partners">FOR PARTNERS</a><a href="#contact">CONTACT</a></nav>
+  <nav><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#rides">RIDES</a><a href="#gallery">GALLERY</a><a href="#partners">FOR PARTNERS</a><a href="#contact">CONTACT</a></nav>
   <a class="menu" href="#contact">CONTACT ↓</a>
 </div></header>
 <main>
@@ -397,12 +410,16 @@ footer{padding:64px 0 0}
     <article class="card"><div class="number">03 / FLEET SUPPORT</div><h3>Business & Group Support</h3><p>Bicycle supply, fleet care and local assistance for hotels, travel companies, tour operators and cycling groups.</p></article>
   </div>
 </div></section>
-<section><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Discover the difference</div><h2>Made for life on two wheels.</h2><p>From a single bicycle rental to ongoing fleet support, we bring practical experience and a personal approach to every service.</p></div>
-  <div class="gallery">
-    <img src="images/gallery-palm-road.webp" alt="Cycling down a palm-lined country lane near Hoi An" width="1200" height="729" loading="lazy">
-    <img src="images/gallery-ebike-couple.webp" alt="Couple on e-bikes by the green rice paddies" width="804" height="638" loading="lazy">
-    <img src="images/gallery-family-group.webp" alt="Family cycling group with their bicycles" width="861" height="689" loading="lazy">
+<section id="rides"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Discover the difference</div><h2>Made for Life on Two Wheels.</h2><p>From family rides and private cycling adventures to private group cycling, we provide quality bikes, local expertise and friendly support to make every ride enjoyable and hassle-free.</p><p class="tagline">Your ride. Your pace. Our support.</p></div>
+  <div class="rides">
+    <img class="rides-img" src="images/gallery-palm-road.webp" alt="Cycling down a palm-lined country lane near Hoi An" width="1200" height="729" loading="lazy">
+    <ul class="ride-menu">
+      <li><a class="ride-link" href="/rides/private-family-ride/"><span class="ride-no">01</span><span class="ride-txt"><b>Private Family Ride</b><small>Relaxed, safe rides for parents and kids of all ages.</small></span><span class="ride-arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="ride-link" href="/rides/private-group-ride/"><span class="ride-no">02</span><span class="ride-txt"><b>Private Group Ride</b><small>Your own guide and route for friends, teams and clubs.</small></span><span class="ride-arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="ride-link" href="/rides/solo-ride/"><span class="ride-no">03</span><span class="ride-txt"><b>Solo Ride</b><small>One-to-one guided riding at exactly your pace.</small></span><span class="ride-arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="ride-link" href="/rides/self-guided-ride/"><span class="ride-no">04</span><span class="ride-txt"><b>Self-Guided Ride</b><small>Quality bikes and local tips — explore on your own.</small></span><span class="ride-arrow" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
   </div>
 </div></section>
 <section class="photos" id="gallery"><div class="wrap">
@@ -452,7 +469,7 @@ footer{padding:64px 0 0}
       <p>Everything Cycling, All in One Place. Bicycle rental, repair and maintenance for visitors, residents and business partners in Hoi An.</p>
     </div>
     <div><h4>EXPLORE</h4><ul>
-      <li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#partners">For partners</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#rides">Rides</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#partners">For partners</a></li><li><a href="#contact">Contact</a></li></ul></div>
     <div><h4>CONTACT</h4><ul>
       <li>Hoi An, Quang Nam, Vietnam</li>
       <li>Zalo: <a href="https://zalo.me/0918776817" target="_blank" rel="noopener">0918 776 817</a></li>
