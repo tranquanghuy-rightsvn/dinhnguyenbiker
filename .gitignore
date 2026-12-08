@@ -1,0 +1,5 @@
+
+# CMS Google Apps Script (đẩy bằng clasp, không track git)
+gas/
+.clasp.json
+.DS_Store

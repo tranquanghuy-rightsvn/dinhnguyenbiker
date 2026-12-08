@@ -2,9 +2,14 @@
 """Generate the ride detail pages (html/rides/<slug>/index.html) from html/index.html.
 
 Header, footer, floating chat buttons and CSS are copied from the homepage so the pages
-stay in sync. Edit RIDES below, then run:  python3 scripts/build_rides.py
+stay in sync. Edit RIDES below, then run:  python3 scripts/build_rides.py --force
+
+⚠ Từ khi có trang quản trị (xem GAS.md), file HTML trong html/ là NGUỒN CHÂN LÝ nội dung: chữ/ảnh
+khách sửa qua CMS chỉ nằm trong html/rides/*/index.html, KHÔNG nằm trong RIDES bên dưới. Chạy
+script này sẽ GHI ĐÈ mất các chỉnh sửa đó — nên mới bắt buộc --force. Chỉ dùng khi tạo trang
+ride mới; sau đó chạy  python3 scripts/cms_tag.py  để gắn mốc cho CMS.
 """
-import html as H, json, os, re
+import html as H, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'html')
@@ -95,12 +100,16 @@ def absolutize(fragment):
 
 
 def main():
+    if '--force' not in sys.argv:
+        sys.exit('Script này ghi đè html/rides/*/index.html (mất chỉnh sửa từ trang quản trị). '
+                 'Đọc docstring đầu file; chắc chắn thì chạy lại với --force.')
     home = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
     style = grab(home, '<style>', '</style>').replace('</style>', PAGE_CSS + '</style>')
     style = style.replace("url('images/", "url('/images/")
     header = absolutize(grab(home, '<header>', '</header>'))
     footer = absolutize(grab(home, '<footer>', '</footer>'))
     chat = grab(home, '<div class="chat-float"', '</div>\n')
+    loader = grab(home, '<script>/* trang quản trị', '</script>\n')
     for r in RIDES:
         url = f'{BASE}/rides/{r["slug"]}/'
         title = f'{r["title"]} in Hoi An | XE ĐẠP ĐINH NGUYỄN'
@@ -170,8 +179,6 @@ def main():
 <section><div class="wrap ride-main">
   <article class="ride-copy">
       {paras}
-    <h2>What's included</h2>
-    <ul class="check">{inc}</ul>
     <h2>How it works</h2>
     <ol class="steps">
       <li><span><b>Message us</b> on Zalo or WhatsApp with your date and number of riders.</span></li>
@@ -201,7 +208,7 @@ def main():
 </div></section>
 </main>
 {footer}
-{chat}</body></html>
+{chat}{loader}</body></html>
 '''
         out = os.path.join(SITE, 'rides', r['slug'])
         os.makedirs(out, exist_ok=True)
