@@ -63,4 +63,25 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://www.xedapdinhnguyen.com/images/rides/other-bikes.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/bikes/electric-bikes/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/about-ebike.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/bikes/mountain-bikes/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/rides/mountain-bikes.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/bikes/city-bikes/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-forest-road.webp</image:loc></image:image>
+  </url>
 </urlset>
