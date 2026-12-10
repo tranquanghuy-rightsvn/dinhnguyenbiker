@@ -245,6 +245,8 @@
     injectStyle();
     // Hiện sẵn ảnh About (bình thường chờ cuộn tới mới hiện dần).
     Array.prototype.forEach.call(document.querySelectorAll('.ink-art'), function (a) { a.classList.add('is-in'); });
+    // Mở sẵn mọi khối thu gọn (Brief Itinerary...) để sửa được chữ bên trong.
+    Array.prototype.forEach.call(document.querySelectorAll('details'), function (d) { d.open = true; });
 
     // Bấm link sẽ đưa iframe rời trang đang sửa (mất thay đổi chưa lưu) hoặc mở lightbox —
     // chặn hẳn; chuyển trang phải qua nút trang trong CMS.

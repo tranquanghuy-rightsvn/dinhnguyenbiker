@@ -93,15 +93,17 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
 header{position:sticky;top:0;background:rgba(239,230,210,.95);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid var(--line)}
 .nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.08em;font-size:22px}.brand small{display:block;font-size:13px;letter-spacing:.2em;color:var(--muted);font-weight:600}
 nav{display:flex;gap:25px;font-size:17px;font-weight:700}nav a:hover{color:#78956d}.menu{display:none}
-.hero{min-height:clamp(460px,68vh,600px);display:grid;align-items:center;color:white;background:linear-gradient(90deg,rgba(12,35,29,.83),rgba(12,35,29,.22)),url('https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(460px,68vh,600px);display:grid;align-items:center;color:white}
+.hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,35,29,.83),rgba(12,35,29,.22))}
 .hero-content{padding:56px 0;max-width:800px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:16px;font-weight:700;color:#d5e5c8}.hero h1{font-size:clamp(40px,5.72vw,68px);line-height:1.05;margin:14px 0 16px;letter-spacing:-.01em}.hero p{font-size:22px;margin:0 0 10px;max-width:640px;color:#f1f2eb}.btn{display:inline-block;padding:14px 23px;border-radius:3px;background:var(--lime);color:var(--ink);font-size:17px;font-weight:800;margin:15px 10px 0 0}.btn.outline{background:transparent;color:white;border:1px solid rgba(255,255,255,.75)}
 section{padding:88px 0}.section-head{max-width:800px;margin-bottom:38px}.section-head .eyebrow{color:#78956d}.section-head h2{font-size:clamp(33px,4.40vw,51px);line-height:1.12;margin:12px 0}.section-head p{color:var(--muted)}.section-head .tagline{margin:14px 0 0;color:#5f8a4e;font-weight:800;font-size:23px;letter-spacing:.02em}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.intro img{width:100%;height:420px;object-fit:cover;border-radius:4px}.intro-copy p{color:var(--muted)}
-.services{background:var(--sand)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--paper);padding:28px;min-height:230px;border:1px solid var(--line)}.number{font-size:16px;color:#78956d;font-weight:800;letter-spacing:.15em}.card h3{font-size:25px;margin:20px 0 10px}.card p{font-size:18px;color:var(--muted);margin:0}
+.services{background:var(--sand)}.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}.cards>.card{grid-column:span 2}.cards>.card-link{grid-column:span 3}.card{background:var(--paper);padding:28px;min-height:230px;border:1px solid var(--line)}.number{font-size:16px;color:#78956d;font-weight:800;letter-spacing:.15em}.card h3{font-size:25px;margin:20px 0 10px}.card p{font-size:18px;color:var(--muted);margin:0}
 .partner{background:var(--green);color:white}.partner .section-head p{color:#d9e1d9}.partner-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}.partner ul{padding-left:20px;color:#e4ebe4}.partner li{margin:10px 0}
 .contact{background:var(--sand)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact-box{background:var(--paper);padding:30px}.contact-box p{margin:8px 0;color:var(--muted)}.contact-box strong{color:var(--ink)}
 footer{background:#142c26;color:#e8eee7;padding:35px 0}
-@media(max-width:760px){nav{display:none}.menu{display:block}.hero{min-height:0;background-position:62% center}.hero-content{padding:56px 0 52px}.hero h1{font-size:32px}.hero p{font-size:20px}.hero .btn{margin-right:6px}.intro,.partner-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}section{padding:65px 0}}
+@media(max-width:760px){nav{display:none}.menu{display:block}.hero{min-height:0}.hero-bg{object-position:62% center}.hero-content{padding:56px 0 52px}.hero h1{font-size:32px}.hero p{font-size:20px}.hero .btn{margin-right:6px}.intro,.partner-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}section{padding:65px 0}}
 
 /* ===== Logo: rider + spinning wheels ===== */
 .bike{position:relative;aspect-ratio:915/873;flex:none}
@@ -226,7 +228,7 @@ footer{padding:64px 0 0}
 /* ===== Ride types menu (links to /rides/<slug>/) ===== */
 .rides{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:stretch}
 .rides-img{width:100%;height:100%;min-height:474px;object-fit:cover;object-position:center 45%;border-radius:3px;display:block}
-.ride-menu{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(4,1fr);gap:10px}
+.ride-menu{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(5,1fr);gap:10px}
 .ride-link{height:100%;display:flex;align-items:center;gap:18px;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:3px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .ride-link:hover,.ride-link:focus-visible{background:var(--green);border-color:var(--green);color:#fff;transform:translateX(4px)}
 .ride-no{font-size:16px;font-weight:800;letter-spacing:.15em;color:#78956d}
@@ -236,6 +238,10 @@ footer{padding:64px 0 0}
 .ride-link:hover .ride-arrow{transform:translateX(4px)}
 @media(max-width:760px){.rides{grid-template-columns:1fr;gap:12px}.rides-img{min-height:0;height:240px}.ride-menu{grid-template-rows:none}.ride-link{padding:16px 18px}.ride-txt b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.ride-link,.ride-arrow{transition:none}}
+.card-link{display:block;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card-link:hover,.card-link:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,44,38,.12);border-color:#78956d}
+.card-link .more{display:inline-block;margin-top:16px;font-size:16px;font-weight:800;letter-spacing:.14em;color:#5f8a4e}
+@media(max-width:760px){.cards>.card,.cards>.card-link{grid-column:auto}}
 
 /* ===== About photo: ink brush-stroke frame (from tretrucvn, without bamboo & flowers) =====
    Photo shows only inside the brush stroke (images/ink-mask.svg), two watercolour washes behind;
@@ -290,13 +296,39 @@ footer{padding:64px 0 0}
 .book-box dl{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:18px}
 .book-box dt{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:10px}
 .book-box dd{margin:2px 0 0;font-weight:700}.book-box dd a:hover{color:#78956d}
-.other{background:var(--sand)}.other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ride-pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0 0}
+.ride-pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+/* Tour options: photo + key facts, Brief Itinerary folds open on click */
+.tours{display:grid;gap:26px}
+.tour{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tour-img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.tour-body{padding:24px 28px 22px}
+.tour-no{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#78956d}
+.ride-copy .tour h3{font-size:clamp(25px,2.6vw,30px);line-height:1.2;margin:6px 0 14px}
+.tour-meta{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tour-meta li{display:flex;align-items:baseline;gap:7px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:17px;line-height:1.4}
+.tour-meta span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tour-meta b{color:var(--ink)}
+.tour-sum{margin:0 0 18px;color:var(--muted);font-size:20px}
+.tour-more{border-top:1px solid var(--line)}
+.tour-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px;font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.tour-more>summary::-webkit-details-marker{display:none}
+.tour-more>summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:24px;line-height:1;font-weight:400;letter-spacing:0;transition:transform .25s ease}
+.tour-more[open]>summary::after{content:"−"}
+.tour-more>summary:hover{color:#5f8a4e}.tour-more>summary:hover::after{transform:scale(1.12)}
+.tour-steps{margin:14px 0 6px 6px;padding-left:24px;border-left:2px solid var(--line);display:grid;gap:14px;animation:tourIn .35s ease}
+.ride-copy .tour-steps p{position:relative;margin:0;color:var(--muted);font-size:19px;line-height:1.65}
+.tour-steps p::before{content:"";position:absolute;left:-32px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid #78956d}
+.tour-steps b{color:var(--ink)}
+@keyframes tourIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tour-steps{animation:none}.tour-more>summary::after{transition:none}}
+.other{background:var(--sand)}.other-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .other-card{background:var(--paper);border:1px solid var(--line);display:block;transition:transform .2s ease,box-shadow .2s ease}
 .other-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,44,38,.12)}
-.other-card img{width:100%;height:200px;object-fit:cover;display:block}
-.other-card div{padding:20px 22px}.other-card b{font-size:25px;display:block;margin-bottom:4px}.other-card small{color:var(--muted);font-size:18px}
+.other-card img{width:100%;height:180px;object-fit:cover;display:block}
+.other-card div{padding:20px 22px}.other-card b{font-size:23px;line-height:1.25;display:block;margin-bottom:4px}.other-card small{color:var(--muted);font-size:18px}
 .other-card .more{display:block;margin-top:12px;font-size:16px;font-weight:800;letter-spacing:.14em;color:#5f8a4e}
-@media(max-width:760px){.ride-hero{min-height:calc(100svh - 76px - 62px)}.ride-main{grid-template-columns:1fr;gap:36px}.ride-copy ul.check{grid-template-columns:1fr}.book-box{position:static}.other-grid{grid-template-columns:1fr}.ride-hero p{font-size:21px}}
+@media(max-width:760px){.ride-hero{min-height:calc(100svh - 76px - 62px)}.ride-main{grid-template-columns:1fr;gap:36px}.ride-copy ul.check{grid-template-columns:1fr}.tour-body{padding:20px 18px 18px}.tour-meta li{font-size:16px}.tour-sum,.ride-copy .tour-steps p{font-size:18px}.book-box{position:static}.other-grid{grid-template-columns:1fr}.ride-hero p{font-size:21px}}
 </style>
 </head>
 <body>
@@ -341,6 +373,7 @@ footer{padding:64px 0 0}
     <a class="other-card" href="/rides/private-family-ride/"><img src="/images/gallery-family-group.webp" alt="Family cycling group with their bicycles" width="1200" height="900" loading="lazy" style="object-position:center 40%" data-cms-img="20"><div><b data-cms-t="21">Private Family Ride</b><small data-cms-t="22">Relaxed, safe rides for parents and kids of all ages.</small><span class="more" data-cms-t="23">VIEW RIDE &rarr;</span></div></a>
     <a class="other-card" href="/rides/private-group-ride/"><img src="/images/gallery-rice-field-group.webp" alt="Cycling group stopping beside the rice fields" width="800" height="1067" loading="lazy" style="object-position:center 48%" data-cms-img="24"><div><b data-cms-t="25">Private Group Ride</b><small data-cms-t="26">Your own guide and route for friends, teams and clubs.</small><span class="more" data-cms-t="27">VIEW RIDE &rarr;</span></div></a>
     <a class="other-card" href="/rides/self-guided-ride/"><img src="/images/gallery-ebike-couple.webp" alt="Couple on e-bikes by the green rice paddies" width="1200" height="952" loading="lazy" style="object-position:center 45%" data-cms-img="28"><div><b data-cms-t="29">Self-Guided Ride</b><small data-cms-t="30">Quality bikes and local tips — explore on your own.</small><span class="more" data-cms-t="31">VIEW RIDE &rarr;</span></div></a>
+    <a class="other-card" href="/rides/join-in-group-ride/"><img src="/images/rides/join-in-1.webp" alt="Small group of cyclists with their bikes by the trees" width="1200" height="900" loading="lazy" style="object-position:center 50%" data-cms-img="32"><div><b data-cms-t="33">Join-in Group Ride</b><small data-cms-t="34">Ride with fellow travellers and a friendly local guide.</small><span class="more" data-cms-t="35">VIEW RIDE &rarr;</span></div></a>
   </div>
 </div></section>
 </main>
@@ -349,9 +382,9 @@ footer{padding:64px 0 0}
     <div><h4 data-cms-g="f1">EXPLORE</h4><ul>
       <li><a href="/#about" data-cms-g="f2">About us</a></li><li><a href="/#services" data-cms-g="f3">Our services</a></li><li><a href="/#gallery" data-cms-g="f4">Gallery</a></li><li><a href="/#partners" data-cms-g="f5">Partners</a></li><li><a href="/#contact" data-cms-g="f6">Contact us</a></li></ul></div>
     <div><h4 data-cms-g="f7">OUR BIKES</h4><ul>
-      <li data-cms-g="f8">Electric bikes</li><li data-cms-g="f9">Mountain bikes</li><li data-cms-g="f10">City bikes</li><li data-cms-g="f11">Kid bikes</li><li data-cms-g="f12">Other bikes</li></ul></div>
+      <li data-cms-g="f8">Electric bikes</li><li data-cms-g="f9">Mountain bikes</li><li data-cms-g="f10">City bikes</li><li><a href="/bikes/kid-bikes/" data-cms-g="f11">Kid bikes</a></li><li><a href="/bikes/other-bikes/" data-cms-g="f12">Other bikes</a></li></ul></div>
     <div><h4 data-cms-g="f13">OUR RIDES</h4><ul>
-      <li><a href="/rides/private-family-ride/" data-cms-g="f14">Private family ride</a></li><li><a href="/rides/private-group-ride/" data-cms-g="f15">Private group ride</a></li><li><a href="/#rides" data-cms-g="f16">Join-in group ride</a></li><li><a href="/rides/solo-ride/" data-cms-g="f17">Solo ride</a></li><li><a href="/rides/self-guided-ride/" data-cms-g="f18">Self-guided ride</a></li></ul></div>
+      <li><a href="/rides/private-family-ride/" data-cms-g="f14">Private family ride</a></li><li><a href="/rides/private-group-ride/" data-cms-g="f15">Private group ride</a></li><li><a href="/rides/solo-ride/" data-cms-g="f16">Solo ride</a></li><li><a href="/rides/self-guided-ride/" data-cms-g="f17">Self-guided ride</a></li><li><a href="/rides/join-in-group-ride/" data-cms-g="f18">Join-in group ride</a></li></ul></div>
     <div><h4 data-cms-g="f19">OPENING HOURS</h4><ul>
       <li data-cms-g="f20">Mon – Sun: 7:00 – 19:00</li><li data-cms-g="f21">Holidays: 8:00 – 17:00</li></ul></div>
   </div>

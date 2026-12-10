@@ -8,9 +8,9 @@ Mốc RIÊNG từng trang, chỉ trong <main>:
   N là số duy nhất trong 1 file; mốc đã có giữ nguyên số, phần tử mới nhận số tiếp theo.
 
 Mốc DÙNG CHUNG mọi trang, trong <footer>:
-    data-cms-g="fN"   chữ của footer — CMS lưu vào CẢ 5 trang cùng lúc.
-  Footer của 5 trang giống hệt nhau (build_rides.py chép từ trang chủ) nên đánh số theo thứ tự
-  xuất hiện; script tự kiểm tra 5 trang khớp nhau từng mốc.
+    data-cms-g="fN"   chữ của footer — CMS lưu vào CẢ 8 trang cùng lúc.
+  Footer của 8 trang giống hệt nhau (build_rides.py chép từ trang chủ) nên đánh số theo thứ tự
+  xuất hiện; script tự kiểm tra 8 trang khớp nhau từng mốc.
 
 Không gắn: link liên hệ / link ra ngoài (tel:, mailto:, Zalo, WhatsApp, bản đồ, website — đổi chữ
 mà không đổi link sẽ sai), nút bấm, form, svg, iframe bản đồ, phần aria-hidden, icon nhỏ < 64px.
@@ -24,7 +24,8 @@ from pathlib import Path
 
 HTML = Path(__file__).resolve().parent.parent / "html"
 PAGES = ["index.html", "rides/private-family-ride/index.html", "rides/private-group-ride/index.html",
-         "rides/solo-ride/index.html", "rides/self-guided-ride/index.html"]
+         "rides/solo-ride/index.html", "rides/self-guided-ride/index.html", "rides/join-in-group-ride/index.html",
+         "bikes/kid-bikes/index.html", "bikes/other-bikes/index.html"]
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 INLINE = {"a", "span", "strong", "em", "b", "i", "u", "small", "br", "sup", "sub", "mark", "abbr", "cite",

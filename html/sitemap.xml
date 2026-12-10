@@ -42,4 +42,25 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-ebike-couple.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/rides/join-in-group-ride/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/rides/join-in-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/bikes/kid-bikes/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/gallery-family-wide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.xedapdinhnguyen.com/bikes/other-bikes/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.xedapdinhnguyen.com/images/rides/other-bikes.webp</image:loc></image:image>
+  </url>
 </urlset>

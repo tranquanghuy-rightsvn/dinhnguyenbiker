@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Generate the ride detail pages (html/rides/<slug>/index.html) from html/index.html.
+"""Generate the ride / bike detail pages (html/<rides|bikes>/<slug>/index.html) from html/index.html.
 
 Header, footer, floating chat buttons and CSS are copied from the homepage so the pages
-stay in sync. Edit RIDES below, then run:  python3 scripts/build_rides.py --force
+stay in sync. Edit RIDES below, then run:  python3 scripts/build_rides.py --force --only <slug>[,<slug>...]
 
 ⚠ Từ khi có trang quản trị (xem GAS.md), file HTML trong html/ là NGUỒN CHÂN LÝ nội dung: chữ/ảnh
 khách sửa qua CMS chỉ nằm trong html/rides/*/index.html, KHÔNG nằm trong RIDES bên dưới. Chạy
 script này sẽ GHI ĐÈ mất các chỉnh sửa đó — nên mới bắt buộc --force. Chỉ dùng khi tạo trang
-ride mới; sau đó chạy  python3 scripts/cms_tag.py  để gắn mốc cho CMS.
+mới, kèm --only <slug> để không đụng trang cũ; sau đó thêm trang vào PAGES của scripts/cms_tag.py
+và gas/Code.js rồi chạy  python3 scripts/cms_tag.py  để gắn mốc cho CMS.
 """
 import html as H, json, os, re, sys
 
@@ -50,7 +51,51 @@ RIDES = [
          inc=['Bicycles and e-bikes in good condition, with helmet and lock', 'Suggested routes and offline map tips',
               'Help and support by Zalo or WhatsApp', 'Daily and multi-day rentals'],
          ideal='Independent travellers, couples and confident riders.', tourist='Independent travellers'),
+    dict(slug='join-in-group-ride', title='Join-in Group Ride',
+         sub='Ride with fellow travellers and a friendly local guide.',
+         eyebrow='Meet new friends on two wheels',
+         hero='join-in-group', img='rides/join-in-1.webp', hpos='center 55%', w=1200, h=900,
+         alt='Small group of cyclists with their bikes by the trees', pos='center 50%',
+         paras=['Travelling solo or as a couple and love meeting new people? Join one of our small-group rides and explore the countryside around Hoi An together with other travellers and a friendly local guide. It is a fun, sociable and great-value way to ride.',
+                'We follow quiet back roads through rice paddies, vegetable villages and riverside paths, with stops for local drinks, snacks and plenty of photos along the way.'],
+         pics=[('rides/join-in-2.webp', 'Riders enjoying iced coffee together at a local café'),
+               ('rides/join-in-3.webp', 'Group of cyclists stopping on a riverside path'),
+               ('rides/join-in-4.webp', 'Bikes loaded on a boat back to Hoi An old town'),
+               ('rides/join-in-1.webp', 'Small group of cyclists with their bikes by the trees')],
+         steps=[('Message us', 'on Zalo or WhatsApp with your date and number of riders.'),
+                ('We confirm your spot', '— we let you know which group ride is departing and where to meet.'),
+                ('Ride together', 'with fellow travellers and friendly local support the whole way.')],
+         ideal='Solo travellers, couples and anyone who enjoys meeting new people.', tourist='Small groups'),
 ]
+
+BIKES = [
+    dict(slug='kid-bikes', sec='bikes', title='Kid Bikes',
+         sub='Safe, fun bikes for young riders — so the whole family can ride.',
+         eyebrow='Our bicycles',
+         hero='gallery-family-group', img='gallery-family-wide.webp', hpos='center 45%', w=1400, h=788,
+         alt='Family with children standing with their bikes in the countryside', pos='center 40%',
+         paras=['Riding with children? We keep kids\' bikes in several sizes, so young riders can join the family adventure safely and comfortably. Every bike is checked, cleaned and adjusted to your child\'s height before you set off.',
+                'For little ones who are not riding on their own yet, we can fit a child seat on a parent\'s bike. Kids\' helmets in all sizes are always included.'],
+         h2='What we offer',
+         inc=['Kids\' bikes in several sizes', 'Child seats for toddlers', 'Kids\' helmets in all sizes',
+              'Seat and handlebars fitted to your child', 'Regularly checked and maintained', 'Perfect for our Private Family Ride'],
+         ideal='Families with children and young riders of all ages.', tourist='Families',
+         others=['private-family-ride', 'join-in-group-ride', 'self-guided-ride']),
+    dict(slug='other-bikes', sec='bikes', title='Other Bikes',
+         sub='Need something different? We will find the right bike for you.',
+         eyebrow='Our bicycles',
+         hero='other-bikes', img='rides/other-bikes.webp', hpos='center 60%', w=1200, h=900,
+         alt='Riders with different bicycles stopping on a countryside road', pos='center 55%',
+         paras=['Besides our e-bikes, mountain bikes, city bikes and kids\' bikes, we keep other bicycles for riders with different needs and preferences. Tell us your height, riding experience and the routes you are planning, and we will recommend the right bike.',
+                'All of our bikes are regularly serviced and adjusted to fit you before you ride, so you can enjoy the journey with confidence.'],
+         h2='What we offer',
+         inc=['Tell us what you need — we find the right bike', 'Fitted to your size and riding style',
+              'Helmet and lock included', 'Daily and multi-day rentals'],
+         ideal='Riders looking for something specific — just ask us.', tourist='Cyclists',
+         others=['self-guided-ride', 'join-in-group-ride', 'private-group-ride']),
+]
+PAGES = RIDES + BIKES
+ENQUIRY = ('Send Enquiry', 'Get in touch with us to check availability and receive a customised quote')
 
 PAGE_CSS = '''
 /* ===== Ride detail page ===== */
@@ -78,13 +123,39 @@ PAGE_CSS = '''
 .book-box dl{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:18px}
 .book-box dt{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:10px}
 .book-box dd{margin:2px 0 0;font-weight:700}.book-box dd a:hover{color:#78956d}
-.other{background:var(--sand)}.other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ride-pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0 0}
+.ride-pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+/* Tour options: photo + key facts, Brief Itinerary folds open on click */
+.tours{display:grid;gap:26px}
+.tour{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tour-img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.tour-body{padding:24px 28px 22px}
+.tour-no{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#78956d}
+.ride-copy .tour h3{font-size:clamp(25px,2.6vw,30px);line-height:1.2;margin:6px 0 14px}
+.tour-meta{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tour-meta li{display:flex;align-items:baseline;gap:7px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:17px;line-height:1.4}
+.tour-meta span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tour-meta b{color:var(--ink)}
+.tour-sum{margin:0 0 18px;color:var(--muted);font-size:20px}
+.tour-more{border-top:1px solid var(--line)}
+.tour-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px;font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.tour-more>summary::-webkit-details-marker{display:none}
+.tour-more>summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:24px;line-height:1;font-weight:400;letter-spacing:0;transition:transform .25s ease}
+.tour-more[open]>summary::after{content:"−"}
+.tour-more>summary:hover{color:#5f8a4e}.tour-more>summary:hover::after{transform:scale(1.12)}
+.tour-steps{margin:14px 0 6px 6px;padding-left:24px;border-left:2px solid var(--line);display:grid;gap:14px;animation:tourIn .35s ease}
+.ride-copy .tour-steps p{position:relative;margin:0;color:var(--muted);font-size:19px;line-height:1.65}
+.tour-steps p::before{content:"";position:absolute;left:-32px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid #78956d}
+.tour-steps b{color:var(--ink)}
+@keyframes tourIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tour-steps{animation:none}.tour-more>summary::after{transition:none}}
+.other{background:var(--sand)}.other-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .other-card{background:var(--paper);border:1px solid var(--line);display:block;transition:transform .2s ease,box-shadow .2s ease}
 .other-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,44,38,.12)}
-.other-card img{width:100%;height:200px;object-fit:cover;display:block}
-.other-card div{padding:20px 22px}.other-card b{font-size:25px;display:block;margin-bottom:4px}.other-card small{color:var(--muted);font-size:18px}
+.other-card img{width:100%;height:180px;object-fit:cover;display:block}
+.other-card div{padding:20px 22px}.other-card b{font-size:23px;line-height:1.25;display:block;margin-bottom:4px}.other-card small{color:var(--muted);font-size:18px}
 .other-card .more{display:block;margin-top:12px;font-size:16px;font-weight:800;letter-spacing:.14em;color:#5f8a4e}
-@media(max-width:760px){.ride-hero{min-height:calc(100svh - 76px - 62px)}.ride-main{grid-template-columns:1fr;gap:36px}.ride-copy ul.check{grid-template-columns:1fr}.book-box{position:static}.other-grid{grid-template-columns:1fr}.ride-hero p{font-size:21px}}
+@media(max-width:760px){.ride-hero{min-height:calc(100svh - 76px - 62px)}.ride-main{grid-template-columns:1fr;gap:36px}.ride-copy ul.check{grid-template-columns:1fr}.tour-body{padding:20px 18px 18px}.tour-meta li{font-size:16px}.tour-sum,.ride-copy .tour-steps p{font-size:18px}.book-box{position:static}.other-grid{grid-template-columns:1fr}.ride-hero p{font-size:21px}}
 '''
 
 
@@ -110,11 +181,18 @@ def main():
     footer = absolutize(grab(home, '<footer>', '</footer>'))
     chat = grab(home, '<div class="chat-float"', '</div>\n')
     loader = grab(home, '<script>/* trang quản trị', '</script>\n')
-    for r in RIDES:
-        url = f'{BASE}/rides/{r["slug"]}/'
+    only = None
+    if '--only' in sys.argv:
+        only = set(sys.argv[sys.argv.index('--only') + 1].split(','))
+    for r in PAGES:
+        if only is not None and r['slug'] not in only:
+            continue
+        sec = r.get('sec', 'rides')
+        url = f'{BASE}/{sec}/{r["slug"]}/'
         title = f'{r["title"]} in Hoi An | XE ĐẠP ĐINH NGUYỄN'
         desc = f'{r["title"]} in Hoi An, Vietnam with XE ĐẠP ĐINH NGUYỄN. {r["sub"]} Book on Zalo or WhatsApp.'
         img_url = f'{BASE}/images/{r["img"]}'
+        crumb = ('Bikes', BASE + '/#services') if sec == 'bikes' else ('Rides', BASE + '/#rides')
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "TouristTrip", "@id": url + '#trip', "name": r['title'], "description": ' '.join(r['paras']),
              "url": url, "image": img_url, "touristType": r['tourist'],
@@ -122,18 +200,35 @@ def main():
              "itinerary": {"@type": "Place", "name": "Hoi An countryside, Quang Nam, Vietnam"}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + '/'},
-                {"@type": "ListItem", "position": 2, "name": "Rides", "item": BASE + '/#rides'},
+                {"@type": "ListItem", "position": 2, "name": crumb[0], "item": crumb[1]},
                 {"@type": "ListItem", "position": 3, "name": r['title'], "item": url}]},
             {"@type": "BikeStore", "@id": BASE + '/#business', "name": "XE ĐẠP ĐINH NGUYỄN", "url": BASE + '/',
              "telephone": "+84918776817",
              "address": {"@type": "PostalAddress", "addressLocality": "Hoi An", "addressRegion": "Quang Nam", "addressCountry": "VN"}}]}
-        others = [o for o in RIDES if o is not r]
+        if sec == 'bikes':
+            ld["@graph"][0] = {"@type": "Product", "@id": url + '#product', "name": r['title'],
+                               "description": ' '.join(r['paras']), "url": url, "image": img_url,
+                               "brand": {"@id": BASE + '/#business'}}
+        others = [o for o in RIDES if o is not r and o['slug'] in r.get('others', [o['slug']])]
         other_html = '\n'.join(
             f'''    <a class="other-card" href="/rides/{o["slug"]}/"><img src="/images/{o["img"]}" alt="{H.escape(o["alt"])}" width="{o["w"]}" height="{o["h"]}" loading="lazy" style="object-position:{o["pos"]}"><div><b>{o["title"]}</b><small>{o["sub"]}</small><span class="more">VIEW RIDE &rarr;</span></div></a>'''
             for o in others)
         paras = '\n      '.join(f'<p>{p}</p>' for p in r['paras'])
-        inc = ''.join(f'<li>{i}</li>' for i in r['inc'])
-        base = r['img'][:-5]
+        inc = ''.join(f'<li>{i}</li>' for i in r.get('inc', []))
+        base = r.get('hero', r['img'][:-5])
+        if sec == 'bikes':
+            body = f'''<h2>{r["h2"]}</h2>
+    <ul class="check">{inc}</ul>'''
+        else:
+            steps = r.get('steps', [('Message us', 'on Zalo or WhatsApp with your date and number of riders.'),
+                                    ('We plan your ride', '— route, bikes and timing to suit you.'),
+                                    ('Enjoy the ride', 'with friendly local support the whole way.')])
+            body = '<h2>How it works</h2>\n    <ol class="steps">\n' + '\n'.join(
+                f'      <li><span><b>{a}</b> {b}</span></li>' for a, b in steps) + '\n    </ol>'
+        if r.get('pics'):
+            body += '\n    <div class="ride-pics">' + ''.join(
+                f'<img src="/images/{src}" alt="{H.escape(alt)}" width="1200" height="900" loading="lazy">'
+                for src, alt in r['pics']) + '</div>'
         page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,24 +267,19 @@ def main():
 {header}
 <main>
 <section class="ride-hero"><picture class="ride-hero-bg"><source media="(max-width: 760px)" srcset="/images/hero/{base}-m.webp"><img src="/images/hero/{base}-1920.webp" srcset="/images/hero/{base}-1920.webp 1920w, /images/hero/{base}.webp 2560w" sizes="100vw" alt="{H.escape(r["alt"])}" width="1920" height="1080" fetchpriority="high" style="object-position:{r["hpos"]}"></picture><div class="wrap">
-  <div class="eyebrow">Made for life on two wheels</div>
+  <div class="eyebrow">{r.get("eyebrow", "Made for life on two wheels")}</div>
   <h1>{r["title"]}</h1>
   <p>{r["sub"]}</p>
 </div></section>
 <section><div class="wrap ride-main">
   <article class="ride-copy">
       {paras}
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><span><b>Message us</b> on Zalo or WhatsApp with your date and number of riders.</span></li>
-      <li><span><b>We plan your ride</b> — route, bikes and timing to suit you.</span></li>
-      <li><span><b>Enjoy the ride</b> with friendly local support the whole way.</span></li>
-    </ol>
+    {body}
     <p class="ideal"><b>Ideal for:</b> {r["ideal"]}</p>
   </article>
   <aside class="book-box">
-    <h3>Book this ride</h3>
-    <p>Your ride. Your pace. Our support. Message us for availability and a quote.</p>
+    <h3>{ENQUIRY[0]}</h3>
+    <p>{ENQUIRY[1]}</p>
     <a class="btn zalo" href="{ZALO}" target="_blank" rel="noopener">CHAT ON ZALO</a>
     <a class="btn wa" href="{WA}" target="_blank" rel="noopener">CHAT ON WHATSAPP</a>
     <a class="btn" href="mailto:hello@xedapdinhnguyen.com">EMAIL US</a>
@@ -201,7 +291,7 @@ def main():
   </aside>
 </div></section>
 <section class="other"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">More ways to ride</div><h2>Explore our other rides.</h2></div>
+  <div class="section-head"><div class="eyebrow">More ways to ride</div><h2>{"Ride with us." if sec == "bikes" else "Explore our other rides."}</h2></div>
   <div class="other-grid">
 {other_html}
   </div>
@@ -210,7 +300,7 @@ def main():
 {footer}
 {chat}{loader}</body></html>
 '''
-        out = os.path.join(SITE, 'rides', r['slug'])
+        out = os.path.join(SITE, sec, r['slug'])
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
         print('wrote', os.path.relpath(os.path.join(out, 'index.html'), ROOT))

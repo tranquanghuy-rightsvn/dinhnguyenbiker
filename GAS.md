@@ -39,21 +39,21 @@ casaa / kynghenguyenminh (chốt với chủ dự án 08/12/2026).
 
 | Quyền | root (kể cả chủ script) | admin |
 |---|---|---|
-| Giao diện website (sửa chữ, đổi ảnh 5 trang + footer) | ✅ | ✅ |
+| Giao diện website (sửa chữ, đổi ảnh 8 trang + footer) | ✅ | ✅ |
 | Quản trị viên — xem / thêm / đổi vai trò / xoá (root, admin) | ✅ | — |
 
 Không ai tự đổi vai trò / xoá chính mình; không ai đụng được chủ script.
 
 ## III. Giao diện website (soạn trực quan)
 
-- 5 trang (`PAGES` trong `gas/Code.js`): Trang chủ `/`, 4 trang ride `/rides/<slug>/`.
+- 8 trang (`PAGES` trong `gas/Code.js`): Trang chủ `/`, 5 trang ride `/rides/<slug>/`, 2 trang xe `/bikes/<slug>/`.
 - Iframe nạp trang thật `SITE_BASE_URL + url + ?cms=1`. Mỗi trang có 1 đoạn `<script>` nhỏ trước
   `</body>`: chỉ khi nằm trong iframe + có `?cms=1` mới nạp `/js/cms-edit.js` (khách thường không tải).
   Trong chế độ này: bỏ màn chào (splash), hiện sẵn ảnh About, chặn bấm link / lightbox.
 - Mốc do `scripts/cms_tag.py` gắn (chạy lại an toàn, số cũ giữ nguyên):
   - Trong `<main>`: `data-cms-t="N"` chữ thuần · `data-cms-h="N"` chữ có định dạng nội tuyến (sửa
     innerHTML, Shift+Enter xuống dòng) · `data-cms-img="N"` ảnh. N duy nhất trong 1 file.
-  - Trong `<footer>`: `data-cms-g="fN"` — chữ dùng chung, **lưu vào cả 5 trang** (footer 5 trang
+  - Trong `<footer>`: `data-cms-g="fN"` — chữ dùng chung, **lưu vào mọi trang** (footer các trang
     giống hệt nhau; script kiểm tra khớp). Chỉ chữ thuần, không định dạng.
   - KHÔNG gắn: link liên hệ / link ra ngoài (tel:, mailto:, Zalo, WhatsApp, bản đồ, website), nút
     `.btn`, form, svg, iframe bản đồ, phần aria-hidden, icon < 64px, header, splash, nút chat nổi.
