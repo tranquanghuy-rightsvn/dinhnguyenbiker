@@ -298,6 +298,8 @@ footer{padding:64px 0 0}
 .book-box dd{margin:2px 0 0;font-weight:700}.book-box dd a:hover{color:#78956d}
 .ride-pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0 0}
 .ride-pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.ride-pics.three{grid-template-columns:repeat(3,1fr)}
+.ride-copy>.ride-pics:first-of-type{margin:6px 0 10px}
 /* Tour options: photo + key facts, Brief Itinerary folds open on click */
 .tours{display:grid;gap:26px}
 .tour{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden}
@@ -352,6 +354,7 @@ footer{padding:64px 0 0}
       <li data-cms-h="9"><span><b>We plan your ride</b> — route, bikes and timing to suit you.</span></li>
       <li data-cms-h="10"><span><b>Enjoy the ride</b> with friendly local support</span></li>
     </ol>
+    <div class="ride-pics"><img src="/images/rides/self-guided-1.webp" alt="Riders on a riverside pier in Hoi An" width="1200" height="900" loading="lazy" data-cms-img="36"><img src="/images/rides/self-guided-2.webp" alt="Guests trying pottery at a craft village workshop" width="1200" height="900" loading="lazy" data-cms-img="37"><img src="/images/rides/self-guided-3.webp" alt="Riders sharing coffee and smoothies at a café" width="1200" height="900" loading="lazy" data-cms-img="38"><img src="/images/rides/self-guided-4.webp" alt="Riders raising a toast at a local restaurant" width="900" height="1200" loading="lazy" data-cms-img="39"></div>
     <p class="ideal" data-cms-h="11"><b>Ideal for:</b> Independent travellers, couples and confident riders.</p>
   </article>
   <aside class="book-box">
