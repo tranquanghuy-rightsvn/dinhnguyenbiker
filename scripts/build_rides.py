@@ -98,8 +98,8 @@ BIKES = [
     dict(slug='city-bikes', sec='bikes', title='City Bikes',
          sub='Simple but comfortable, easy to ride.',
          eyebrow='Our bicycles',
-         hero='city-bikes', img='gallery-forest-road.webp', hpos='center 45%', w=800, h=1000,
-         alt='Riders cycling along a shady garden path', pos='center 55%',
+         hero='city-bikes-group', img='gallery-forest-road.webp', hpos='center 50%', w=800, h=1000,
+         alt='Group of riders with city bikes and baskets, ready to ride', pos='center 55%',
          paras=['The Asama Rainbow is simple, comfortable and easy to ride. It is perfect for exploring Tra Que Vegetable Village, cycling along peaceful country lanes and through the rice fields.',
                 'An upright riding position and easy handling make it a relaxed choice for riders of every level — just hop on and enjoy the ride.'],
          h2='What we offer',
@@ -108,24 +108,26 @@ BIKES = [
               'Seat height adjusted to fit you', 'Daily and multi-day rentals'],
          ideal='Casual riders, beginners and short countryside or village trips.', tourist='Cyclists',
          others=['self-guided-ride', 'private-family-ride', 'join-in-group-ride']),
-    dict(slug='kid-bikes', sec='bikes', title='Kid Bikes',
-         sub='Safe, fun bikes for young riders — so the whole family can ride.',
+    dict(slug='gravel-bikes', sec='bikes', title='Gravel Bikes',
+         sub='Fast on the road, confident on dirt — ride beyond the pavement.',
          eyebrow='Our bicycles',
-         hero='gallery-family-group', img='gallery-family-wide.webp', hpos='center 45%', w=1400, h=788,
-         alt='Family with children standing with their bikes in the countryside', pos='center 40%',
-         paras=['Riding with children? We keep kids\' bikes in several sizes, so young riders can join the family adventure safely and comfortably. Every bike is checked, cleaned and adjusted to your child\'s height before you set off.',
-                'For little ones who are not riding on their own yet, we can fit a child seat on a parent\'s bike. Kids\' helmets in all sizes are always included.'],
+         hero='gravel-bikes', img='rides/family-duck-farm.webp', hpos='center 45%', w=1200, h=900,
+         alt='Riders with their bikes on a dirt path through the countryside', pos='center 45%',
+         paras=['Gravel bikes combine the speed of a road bike with the comfort and grip of a mountain bike. Wider tyres, a relaxed frame and drop handlebars let you cover long distances on smooth roads, then carry on along dirt tracks, sandy village lanes and the paths between the rice fields.',
+                'They are a great choice for longer day rides around Hoi An — out to the coast, the lagoons or the foothills — when you want to ride further and explore roads most visitors never see. Every bike is checked and adjusted to fit you before you set off.'],
          h2='What we offer',
-         inc=['Kids\' bikes in several sizes', 'Child seats for toddlers', 'Kids\' helmets in all sizes',
-              'Seat and handlebars fitted to your child', 'Regularly checked and maintained', 'Perfect for our Private Family Ride'],
-         ideal='Families with children and young riders of all ages.', tourist='Families',
-         others=['private-family-ride', 'join-in-group-ride', 'self-guided-ride']),
+         inc=['Gravel bikes in several frame sizes', 'Wide, grippy tyres for dirt and sand', 'Lightweight and fast on the road',
+              'Helmet and lock included', 'Seat height adjusted to fit you', 'Daily and multi-day rentals'],
+         ideal='Fit riders and road cyclists who want to explore further, on and off the pavement.', tourist='Cyclists',
+         pics=[('rides/group-sunset.webp', 'Riders on a quiet coastal road below the mountains'),
+               ('rides/join-in-3.webp', 'Small group with their bikes on a dirt track by the river')],
+         others=['self-guided-ride', 'private-group-ride', 'join-in-group-ride']),
     dict(slug='other-bikes', sec='bikes', title='Other Bikes',
          sub='Need something different? We will find the right bike for you.',
          eyebrow='Our bicycles',
          hero='other-bikes-road', img='hero/other-bikes-road-1920.webp', hpos='center 60%', w=1920, h=1080,
          alt='Riders with different bikes on a mountain road by the lagoon', pos='center 55%',
-         paras=['Besides our e-bikes, mountain bikes, city bikes and kids\' bikes, we keep other bicycles for riders with different needs and preferences. Tell us your height, riding experience and the routes you are planning, and we will recommend the right bike.',
+         paras=['Besides our e-bikes, mountain bikes, city bikes and gravel bikes, we keep other bicycles for riders with different needs and preferences. Tell us your height, riding experience and the routes you are planning, and we will recommend the right bike.',
                 'All of our bikes are regularly serviced and adjusted to fit you before you ride, so you can enjoy the journey with confidence.'],
          h2='What we offer',
          inc=['Tell us what you need — we find the right bike', 'Fitted to your size and riding style',
@@ -145,7 +147,7 @@ PAGE_CSS = '''
 .ride-hero .wrap{position:relative;padding:60px 0 54px}
 .ride-hero h1{font-size:clamp(40px,5.94vw,68px);line-height:1.05;margin:10px 0 12px}
 .ride-hero p{font-size:23px;max-width:600px;margin:0 0 6px;color:#f1f2eb}
-.ride-main{display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:start}
+.ride-main{display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:start}.ride-main>*{min-width:0}@media(max-width:900px){.ride-main{grid-template-columns:1fr;gap:36px}.book-box{position:static}}
 .ride-copy>p{color:var(--muted);font-size:22px;margin:0 0 16px}
 .ride-copy h2{font-size:clamp(29px,3.30vw,33px);margin:36px 0 14px}
 .ride-copy ul.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}

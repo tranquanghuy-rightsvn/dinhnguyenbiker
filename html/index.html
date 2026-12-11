@@ -183,7 +183,7 @@
 a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
 header{position:sticky;top:0;background:rgba(239,230,210,.95);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid var(--line)}
 .nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.08em;font-size:22px}.brand small{display:block;font-size:13px;letter-spacing:.2em;color:var(--muted);font-weight:600}
-nav{display:flex;gap:25px;font-size:17px;font-weight:700}nav a:hover{color:#78956d}.menu{display:none}
+nav{display:flex;gap:25px;font-size:17px;font-weight:700}nav a:hover{color:#78956d}@media(min-width:761px) and (max-width:1000px){.nav{gap:16px}nav{gap:10px;font-size:13px}nav a,.brand-text{white-space:nowrap}.brand{font-size:15px;gap:8px}.brand small{font-size:10px;letter-spacing:.14em}.brand .bike{width:60px}}.menu{display:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(460px,68vh,600px);display:grid;align-items:center;color:white}
 .hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,35,29,.83),rgba(12,35,29,.22))}
@@ -332,7 +332,7 @@ footer{padding:64px 0 0}
 .card-link{display:block;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .card-link:hover,.card-link:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,44,38,.12);border-color:#78956d}
 .card-link .more{display:inline-block;margin-top:16px;font-size:16px;font-weight:800;letter-spacing:.14em;color:#5f8a4e}
-@media(max-width:760px){.cards>.card,.cards>.card-link{grid-column:auto}}
+@media(max-width:760px){.cards>.card,.cards>.card:nth-child(n),.cards>.card-link{grid-column:auto}}
 
 /* ===== About photo: ink brush-stroke frame (from tretrucvn, without bamboo & flowers) =====
    Photo shows only inside the brush stroke (images/ink-mask.svg), two watercolour washes behind;
@@ -442,7 +442,7 @@ footer{padding:64px 0 0}
     <a class="card card-link" href="/bikes/electric-bikes/"><div class="number" data-cms-t="13">Electric Bikes (E-bike)</div><h3 data-cms-t="14">Enjoy every journey with ease</h3><p data-cms-t="15">The Fiido C11 e-bike is designed for both men and women. It has a lightweight frame, modern features, and a stylish design. </p><span class="more" data-cms-t="77">VIEW E-BIKES &rarr;</span></a>
     <a class="card card-link" href="/bikes/mountain-bikes/"><div class="number" data-cms-t="16">Mountain Bikes (MTBs)</div><h3 data-cms-t="17">For adventure and active riders</h3><p data-cms-t="18">Trek Marlin Mountain Bike is for adventure and active riders. Ideal for countryside trails, off-road paths, rural roads and more challenging terrain.</p><span class="more" data-cms-t="78">VIEW MOUNTAIN BIKES &rarr;</span></a>
     <a class="card card-link" href="/bikes/city-bikes/"><div class="number" data-cms-t="19">City Bikes</div><h3 data-cms-t="20">simple but comfortable, easy to ride</h3><p data-cms-t="21">Asama Rainbow is simple, comfortable and easy to ride. Perfect for exploring Tra Que Vegetable Village, cycling along peaceful country lanes and rice fields.</p><span class="more" data-cms-t="79">VIEW CITY BIKES &rarr;</span></a>
-    <a class="card card-link" href="/bikes/kid-bikes/"><div class="number" data-cms-t="66">Kid Bikes</div><h3 data-cms-t="67">Safe, fun bikes for young riders</h3><p data-cms-t="68">Kids' bikes in several sizes, child seats for little ones and kids' helmets — so the whole family can ride together.</p><span class="more" data-cms-t="69">VIEW KID BIKES &rarr;</span></a>
+    <a class="card card-link" href="/bikes/gravel-bikes/"><div class="number" data-cms-t="66">Gravel Bikes</div><h3 data-cms-t="67">Fast on the road, confident on dirt</h3><p data-cms-t="68">Wide tyres and a light, relaxed frame for longer rides — from smooth country roads to dirt tracks and sandy village lanes.</p><span class="more" data-cms-t="69">VIEW GRAVEL BIKES &rarr;</span></a>
     <a class="card card-link" href="/bikes/other-bikes/"><div class="number" data-cms-t="70">Other Bikes</div><h3 data-cms-t="71">Need something different?</h3><p data-cms-t="72">Tell us your height, riding style and route — we will find the right bike for you from our wider fleet.</p><span class="more" data-cms-t="73">VIEW OTHER BIKES &rarr;</span></a>
   </div>
 </div></section>
@@ -509,7 +509,7 @@ footer{padding:64px 0 0}
     <div><h4 data-cms-g="f1">EXPLORE</h4><ul>
       <li><a href="#about" data-cms-g="f2">About us</a></li><li><a href="#services" data-cms-g="f3">Our services</a></li><li><a href="#gallery" data-cms-g="f4">Gallery</a></li><li><a href="#partners" data-cms-g="f5">Partners</a></li><li><a href="#contact" data-cms-g="f6">Contact us</a></li></ul></div>
     <div><h4 data-cms-g="f7">OUR BIKES</h4><ul>
-      <li><a href="/bikes/electric-bikes/" data-cms-g="f8">Electric bikes</a></li><li><a href="/bikes/mountain-bikes/" data-cms-g="f9">Mountain bikes</a></li><li><a href="/bikes/city-bikes/" data-cms-g="f10">City bikes</a></li><li><a href="/bikes/kid-bikes/" data-cms-g="f11">Gravel bikes</a></li><li><a href="/bikes/other-bikes/" data-cms-g="f12">Other bikes</a></li></ul></div>
+      <li><a href="/bikes/electric-bikes/" data-cms-g="f8">Electric bikes</a></li><li><a href="/bikes/mountain-bikes/" data-cms-g="f9">Mountain bikes</a></li><li><a href="/bikes/city-bikes/" data-cms-g="f10">City bikes</a></li><li><a href="/bikes/gravel-bikes/" data-cms-g="f11">Gravel bikes</a></li><li><a href="/bikes/other-bikes/" data-cms-g="f12">Other bikes</a></li></ul></div>
     <div><h4 data-cms-g="f13">OUR RIDES</h4><ul>
       <li><a href="/rides/private-family-ride/" data-cms-g="f14">Private family ride</a></li><li><a href="/rides/private-group-ride/" data-cms-g="f15">Private group ride</a></li><li><a href="/rides/solo-ride/" data-cms-g="f16">Solo ride</a></li><li><a href="/rides/self-guided-ride/" data-cms-g="f17">Self-guided ride</a></li><li><a href="/rides/join-in-group-ride/" data-cms-g="f18">Join-in group ride</a></li></ul></div>
     <div><h4 data-cms-g="f19">OPENING HOURS</h4><ul>

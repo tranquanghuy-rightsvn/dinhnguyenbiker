@@ -92,7 +92,7 @@
 a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
 header{position:sticky;top:0;background:rgba(239,230,210,.95);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid var(--line)}
 .nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.08em;font-size:22px}.brand small{display:block;font-size:13px;letter-spacing:.2em;color:var(--muted);font-weight:600}
-nav{display:flex;gap:25px;font-size:17px;font-weight:700}nav a:hover{color:#78956d}.menu{display:none}
+nav{display:flex;gap:25px;font-size:17px;font-weight:700}nav a:hover{color:#78956d}@media(min-width:761px) and (max-width:1000px){.nav{gap:16px}nav{gap:10px;font-size:13px}nav a,.brand-text{white-space:nowrap}.brand{font-size:15px;gap:8px}.brand small{font-size:10px;letter-spacing:.14em}.brand .bike{width:60px}}.menu{display:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(460px,68vh,600px);display:grid;align-items:center;color:white}
 .hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,35,29,.83),rgba(12,35,29,.22))}
@@ -279,7 +279,7 @@ footer{padding:64px 0 0}
 .ride-hero .wrap{position:relative;padding:60px 0 54px}
 .ride-hero h1{font-size:clamp(40px,5.94vw,68px);line-height:1.05;margin:10px 0 12px}
 .ride-hero p{font-size:23px;max-width:600px;margin:0 0 6px;color:#f1f2eb}
-.ride-main{display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:start}
+.ride-main{display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:start}.ride-main>*{min-width:0}@media(max-width:900px){.ride-main{grid-template-columns:1fr;gap:36px}.book-box{position:static}}
 .ride-copy>p{color:var(--muted);font-size:22px;margin:0 0 16px}
 .ride-copy h2{font-size:clamp(29px,3.30vw,33px);margin:36px 0 14px}
 .ride-copy ul.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -436,7 +436,7 @@ footer{padding:64px 0 0}
     <div><h4 data-cms-g="f1">EXPLORE</h4><ul>
       <li><a href="/#about" data-cms-g="f2">About us</a></li><li><a href="/#services" data-cms-g="f3">Our services</a></li><li><a href="/#gallery" data-cms-g="f4">Gallery</a></li><li><a href="/#partners" data-cms-g="f5">Partners</a></li><li><a href="/#contact" data-cms-g="f6">Contact us</a></li></ul></div>
     <div><h4 data-cms-g="f7">OUR BIKES</h4><ul>
-      <li><a href="/bikes/electric-bikes/" data-cms-g="f8">Electric bikes</a></li><li><a href="/bikes/mountain-bikes/" data-cms-g="f9">Mountain bikes</a></li><li><a href="/bikes/city-bikes/" data-cms-g="f10">City bikes</a></li><li><a href="/bikes/kid-bikes/" data-cms-g="f11">Gravel bikes</a></li><li><a href="/bikes/other-bikes/" data-cms-g="f12">Other bikes</a></li></ul></div>
+      <li><a href="/bikes/electric-bikes/" data-cms-g="f8">Electric bikes</a></li><li><a href="/bikes/mountain-bikes/" data-cms-g="f9">Mountain bikes</a></li><li><a href="/bikes/city-bikes/" data-cms-g="f10">City bikes</a></li><li><a href="/bikes/gravel-bikes/" data-cms-g="f11">Gravel bikes</a></li><li><a href="/bikes/other-bikes/" data-cms-g="f12">Other bikes</a></li></ul></div>
     <div><h4 data-cms-g="f13">OUR RIDES</h4><ul>
       <li><a href="/rides/private-family-ride/" data-cms-g="f14">Private family ride</a></li><li><a href="/rides/private-group-ride/" data-cms-g="f15">Private group ride</a></li><li><a href="/rides/solo-ride/" data-cms-g="f16">Solo ride</a></li><li><a href="/rides/self-guided-ride/" data-cms-g="f17">Self-guided ride</a></li><li><a href="/rides/join-in-group-ride/" data-cms-g="f18">Join-in group ride</a></li></ul></div>
     <div><h4 data-cms-g="f19">OPENING HOURS</h4><ul>

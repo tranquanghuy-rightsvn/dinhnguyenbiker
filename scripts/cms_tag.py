@@ -26,7 +26,7 @@ HTML = Path(__file__).resolve().parent.parent / "html"
 PAGES = ["index.html", "rides/private-family-ride/index.html", "rides/private-group-ride/index.html",
          "rides/solo-ride/index.html", "rides/self-guided-ride/index.html", "rides/join-in-group-ride/index.html",
          "bikes/electric-bikes/index.html", "bikes/mountain-bikes/index.html", "bikes/city-bikes/index.html",
-         "bikes/kid-bikes/index.html", "bikes/other-bikes/index.html"]
+         "bikes/gravel-bikes/index.html", "bikes/other-bikes/index.html"]
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 INLINE = {"a", "span", "strong", "em", "b", "i", "u", "small", "br", "sup", "sub", "mark", "abbr", "cite",
