@@ -21,7 +21,7 @@ WA = 'https://wa.me/84854645129'
 RIDES = [
     dict(slug='private-family-ride', title='Private Family Ride',
          sub='Relaxed, safe rides for parents and kids of all ages.',
-         img='gallery-family-group.webp', hpos='center 50%', w=1200, h=900, alt='Family cycling group with their bicycles', pos='center 40%',
+         img='gallery-family-group.webp', hpos='42% 50%', w=1200, h=900, alt='Family cycling group with their bicycles', pos='center 40%',
          paras=['A gentle, private ride designed around your family. We choose quiet village lanes and flat countryside roads away from traffic, so everyone — from young children to grandparents — can enjoy Hoi An at a comfortable pace.',
                 'Your local guide rides with you the whole way, sharing stories about rice farming, village life and local food, with plenty of stops for photos, drinks and rest.'],
          inc=['Child seats, kids\' bikes and helmets in all sizes', 'Flat, quiet routes chosen for safety',
@@ -29,7 +29,7 @@ RIDES = [
          ideal='Families with children, multi-generation trips and first-time riders.', tourist='Families'),
     dict(slug='private-group-ride', title='Private Group Ride',
          sub='Your own guide and route for friends, teams and clubs.',
-         img='gallery-rice-field-group.webp', hpos='center 55%', w=800, h=1067, alt='Cycling group stopping beside the rice fields', pos='center 48%',
+         img='gallery-rice-field-group.webp', hpos='47% 55%', w=800, h=1067, alt='Cycling group stopping beside the rice fields', pos='center 48%',
          paras=['Cycle together with your friends, colleagues or club on a ride that is reserved only for your group. We plan the route, pace and stops around what your group wants to see — rice paddies, riverside paths, craft villages or the coast.',
                 'We supply matched, well-maintained bikes for everyone and a local guide to lead the way, so you can focus on enjoying the ride together.'],
          inc=['Private guide and route reserved for your group', 'Quality bikes and helmets for every rider',
@@ -37,7 +37,7 @@ RIDES = [
          ideal='Groups of friends, corporate teams, cycling clubs and tour groups.', tourist='Groups'),
     dict(slug='solo-ride', title='Solo Ride',
          sub='One-to-one guided riding at exactly your pace.',
-         img='gallery-palm-road.webp', hpos='center 45%', w=1200, h=730, alt='Cycling down a palm-lined country lane near Hoi An', pos='center 45%',
+         img='gallery-palm-road.webp', hpos='62% 45%', w=1200, h=730, alt='Cycling down a palm-lined country lane near Hoi An', pos='center 45%',
          paras=['Travelling alone? Ride one-to-one with a local guide who knows the back roads around Hoi An. Go slow and take in the scenery, or pick up the pace on longer countryside loops — the ride is entirely yours.',
                 'It is an easy way to explore safely, meet local people and discover places you would not find on your own.'],
          inc=['Your own local guide, one-to-one', 'Pace and distance set by you',
@@ -45,7 +45,7 @@ RIDES = [
          ideal='Solo travellers and riders who want a personal, flexible experience.', tourist='Solo travellers'),
     dict(slug='self-guided-ride', title='Self-Guided Ride',
          sub='Quality bikes and local tips — explore on your own.',
-         img='gallery-ebike-couple.webp', hpos='center 55%', w=1200, h=952, alt='Couple on e-bikes by the green rice paddies', pos='center 45%',
+         img='gallery-ebike-couple.webp', hpos='45% 55%', w=1200, h=952, alt='Couple on e-bikes by the green rice paddies', pos='center 45%',
          paras=['Prefer to explore independently? Rent a quality bicycle or e-bike from us and set off at your own pace. Before you go, we share our favourite routes, maps and local tips so you can find the best of Hoi An\'s countryside with confidence.',
                 'If you need anything along the way, our team is just a Zalo or WhatsApp message away.'],
          inc=['Bicycles and e-bikes in good condition, with helmet and lock', 'Suggested routes and offline map tips',
@@ -54,7 +54,7 @@ RIDES = [
     dict(slug='join-in-group-ride', title='Join-in Group Ride',
          sub='Ride with fellow travellers and a friendly local guide.',
          eyebrow='Meet new friends on two wheels',
-         hero='join-in-group', img='rides/join-in-1.webp', hpos='center 55%', w=1200, h=900,
+         hero='join-in-group', img='rides/join-in-1.webp', hpos='45% 55%', w=1200, h=900,
          alt='Small group of cyclists with their bikes by the trees', pos='center 50%',
          paras=['Travelling solo or as a couple and love meeting new people? Join one of our small-group rides and explore the countryside around Hoi An together with other travellers and a friendly local guide. It is a fun, sociable and great-value way to ride.',
                 'We follow quiet back roads through rice paddies, vegetable villages and riverside paths, with stops for local drinks, snacks and plenty of photos along the way.'],
@@ -72,7 +72,7 @@ BIKES = [
     dict(slug='electric-bikes', sec='bikes', title='Electric Bikes',
          sub='Enjoy every journey with ease.',
          eyebrow='Our bicycles',
-         hero='electric-bikes', img='about-ebike.webp', hpos='center 60%', w=550, h=550,
+         hero='electric-bikes', img='about-ebike.webp', hpos='52% 60%', w=550, h=550,
          alt='Two riders with their e-bikes on a quiet forest road', pos='center 50%',
          paras=['The Fiido C11 e-bike is designed for both men and women. It has a lightweight frame, modern features and a stylish design, and its electric pedal assistance makes longer distances, headwinds and small hills feel easy.',
                 'It is a great choice if you want to explore further without getting tired — ride out to the rice paddies, the coast or the islands and still arrive fresh and smiling.'],
@@ -85,7 +85,7 @@ BIKES = [
     dict(slug='mountain-bikes', sec='bikes', title='Mountain Bikes',
          sub='For adventure and active riders.',
          eyebrow='Our bicycles',
-         hero='mountain-bikes', img='rides/mountain-bikes.webp', hpos='center 55%', w=1200, h=900,
+         hero='mountain-bikes', img='rides/mountain-bikes.webp', hpos='22% 55%', w=1200, h=900,
          alt='Riders with Trek mountain bikes by a river bridge', pos='center 55%',
          paras=['Trek Marlin mountain bikes are made for adventure and active riders. They are ideal for countryside trails, off-road paths, rural roads and more challenging terrain.',
                 'Front suspension and wide, grippy tyres keep you steady and comfortable on bumpy village tracks and dirt paths, so you can ride with confidence wherever the route takes you.'],
@@ -98,7 +98,7 @@ BIKES = [
     dict(slug='city-bikes', sec='bikes', title='City Bikes',
          sub='Simple but comfortable, easy to ride.',
          eyebrow='Our bicycles',
-         hero='city-bikes-group', img='gallery-forest-road.webp', hpos='center 50%', w=800, h=1000,
+         hero='city-bikes-group', img='gallery-forest-road.webp', hpos='58% 50%', w=800, h=1000,
          alt='Group of riders with city bikes and baskets, ready to ride', pos='center 55%',
          paras=['The Asama Rainbow is simple, comfortable and easy to ride. It is perfect for exploring Tra Que Vegetable Village, cycling along peaceful country lanes and through the rice fields.',
                 'An upright riding position and easy handling make it a relaxed choice for riders of every level — just hop on and enjoy the ride.'],
@@ -111,7 +111,7 @@ BIKES = [
     dict(slug='gravel-bikes', sec='bikes', title='Gravel Bikes',
          sub='Fast on the road, confident on dirt — ride beyond the pavement.',
          eyebrow='Our bicycles',
-         hero='gravel-bikes', img='rides/family-duck-farm.webp', hpos='center 45%', w=1200, h=900,
+         hero='gravel-bikes', img='rides/family-duck-farm.webp', hpos='40% 45%', w=1200, h=900,
          alt='Riders with their bikes on a dirt path through the countryside', pos='center 45%',
          paras=['Gravel bikes combine the speed of a road bike with the comfort and grip of a mountain bike. Wider tyres, a relaxed frame and drop handlebars let you cover long distances on smooth roads, then carry on along dirt tracks, sandy village lanes and the paths between the rice fields.',
                 'They are a great choice for longer day rides around Hoi An — out to the coast, the lagoons or the foothills — when you want to ride further and explore roads most visitors never see. Every bike is checked and adjusted to fit you before you set off.'],
@@ -125,7 +125,7 @@ BIKES = [
     dict(slug='other-bikes', sec='bikes', title='Other Bikes',
          sub='Need something different? We will find the right bike for you.',
          eyebrow='Our bicycles',
-         hero='other-bikes-road', img='hero/other-bikes-road-1920.webp', hpos='center 60%', w=1920, h=1080,
+         hero='other-bikes-road', img='hero/other-bikes-road-1920.webp', hpos='87% 60%', w=1920, h=1080,
          alt='Riders with different bikes on a mountain road by the lagoon', pos='center 55%',
          paras=['Besides our e-bikes, mountain bikes, city bikes and gravel bikes, we keep other bicycles for riders with different needs and preferences. Tell us your height, riding experience and the routes you are planning, and we will recommend the right bike.',
                 'All of our bikes are regularly serviced and adjusted to fit you before you ride, so you can enjoy the journey with confidence.'],
@@ -198,7 +198,7 @@ PAGE_CSS = '''
 .other-card img{width:100%;height:180px;object-fit:cover;display:block}
 .other-card div{padding:20px 22px}.other-card b{font-size:23px;line-height:1.25;display:block;margin-bottom:4px}.other-card small{color:var(--muted);font-size:18px}
 .other-card .more{display:block;margin-top:12px;font-size:16px;font-weight:800;letter-spacing:.14em;color:#5f8a4e}
-@media(max-width:760px){.ride-hero{min-height:calc(100svh - 76px - 62px)}.ride-main{grid-template-columns:1fr;gap:36px}.ride-copy ul.check{grid-template-columns:1fr}.tour-body{padding:20px 18px 18px}.tour-meta li{font-size:16px}.tour-sum,.ride-copy .tour-steps p{font-size:18px}.book-box{position:static}.other-grid{grid-template-columns:1fr}.ride-hero p{font-size:21px}}
+@media(max-width:760px){.ride-hero{min-height:min(calc(100svh - 76px - 62px),140vw)}.ride-main{grid-template-columns:1fr;gap:36px}.ride-copy ul.check{grid-template-columns:1fr}.tour-body{padding:20px 18px 18px}.tour-meta li{font-size:16px}.tour-sum,.ride-copy .tour-steps p{font-size:18px}.book-box{position:static}.other-grid{grid-template-columns:1fr}.ride-hero p{font-size:21px}}
 '''
 
 
@@ -309,7 +309,7 @@ def main():
 <body>
 {header}
 <main>
-<section class="ride-hero"><picture class="ride-hero-bg"><source media="(max-width: 760px)" srcset="/images/hero/{base}-m.webp"><img src="/images/hero/{base}-1920.webp" srcset="/images/hero/{base}-1920.webp 1920w, /images/hero/{base}.webp 2560w" sizes="100vw" alt="{H.escape(r["alt"])}" width="1920" height="1080" fetchpriority="high" style="object-position:{r["hpos"]}"></picture><div class="wrap">
+<section class="ride-hero"><picture class="ride-hero-bg"><img src="/images/hero/{base}-1920.webp" srcset="/images/hero/{base}-1920.webp 1920w, /images/hero/{base}.webp 2560w" sizes="100vw" alt="{H.escape(r["alt"])}" width="1920" height="1080" fetchpriority="high" style="object-position:{r["hpos"]}"></picture><div class="wrap">
   <div class="eyebrow">{r.get("eyebrow", "Made for life on two wheels")}</div>
   <h1>{r["title"]}</h1>
   <p>{r["sub"]}</p>
